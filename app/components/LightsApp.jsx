@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronUp, Clock, Crosshair, ExternalLink, Navigation, Search, X } from "lucide-react";
+import { Check, Clock, Crosshair, ExternalLink, Navigation, Search, X } from "lucide-react";
 import { directionsUrl, displayStatus, distanceKm, formatDistance, linkLabel, photoUrl, sourceUrl, spots } from "@/lib/spots";
 import { cn } from "@/lib/utils";
 import img1 from "@/public/merry-christmas-1.webp";
@@ -11,7 +11,7 @@ import img3 from "@/public/merry-christmas-3.webp";
 
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,
-  loading: () => <div className="h-full w-full animate-pulse bg-[#0b0b10]" />,
+  loading: () => <div className="h-full w-full animate-pulse bg-[#0a0a0a]" />,
 });
 
 const STORAGE_KEY = "clh-2026-hunted";
@@ -22,18 +22,22 @@ const FILTERS = [
   ["todo", "To visit"],
   ["done", "Hunted"],
 ];
-// Mobile bottom sheet heights.
-//  min  = handle + search row only (map almost full screen)
-//  peek = min + a one-line bar for the selected street
-//  half / full = details and list
-const SHEET = { min: "h-auto", peek: "h-auto", half: "h-[55dvh]", full: "h-[90dvh]" };
-const ORDER = ["min", "peek", "half", "full"];
+
+// Phone bottom sheet. It is always laid out at full height and slid up/down with a transform,
+// so it can follow your finger and animate smoothly.
+//   min    = handle + search row (map almost full screen)
+//   peek   = + a one-line bar for the selected street
+//   detail = + the selected street's photo, times and links (what you get when you tap a pin)
+//   half / full = + the list
+const HANDLE_H = 28; // drag handle
+const CONTROLS_H = 60; // search row (including its bottom padding)
+const BAR_H = 68; // one-line selected bar (including margins)
 
 function SpotPhoto({ spot }) {
-  const [failed, setFailed] = useState(false);
+  const [state, setState] = useState("loading");
   const src = photoUrl(spot);
-  useEffect(() => setFailed(false), [spot.id]);
-  if (!src || failed) return null;
+  useEffect(() => setState("loading"), [spot.id]);
+  if (!src || state === "failed") return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -42,8 +46,12 @@ function SpotPhoto({ spot }) {
       loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className="mb-2.5 h-32 w-full rounded-xl bg-white/5 object-cover md:h-44"
+      onLoad={() => setState("loaded")}
+      onError={() => setState("failed")}
+      className={cn(
+        "mb-2.5 h-32 w-full rounded-xl bg-white/5 object-cover transition-opacity duration-500 md:h-44",
+        state === "loaded" ? "opacity-100" : "opacity-0"
+      )}
     />
   );
 }
@@ -67,15 +75,30 @@ export default function LightsApp() {
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState("");
   const [sheet, setSheet] = useState("half");
-  const drag = useRef(null);
-  const scroller = useRef(null);
+  const [dragDy, setDragDy] = useState(null); // px the handle has moved while dragging (down = positive)
+  const [vh, setVh] = useState(800);
+  const [safe, setSafe] = useState(0);
+  const [detailH, setDetailH] = useState(340);
   const [isDesktop, setIsDesktop] = useState(false);
+  const dragRef = useRef(null);
+  const scroller = useRef(null);
+  const probe = useRef(null);
+  const cardWrap = useRef(null);
+
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
-    const on = () => setIsDesktop(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
+    const measure = () => {
+      setIsDesktop(mq.matches);
+      setVh(window.innerHeight);
+      setSafe(parseFloat(getComputedStyle(probe.current).paddingBottom) || 0);
+    };
+    measure();
+    mq.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      mq.removeEventListener("change", measure);
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
   useEffect(() => {
@@ -94,15 +117,15 @@ export default function LightsApp() {
     });
   }, []);
 
+  // Tapping a street (pin or list) opens its details straight away.
   const select = useCallback((id) => {
     setSelectedId(id);
-    // On phones, collapse to the one-line bar so the map stays visible.
-    setSheet((s) => (window.matchMedia("(min-width: 768px)").matches ? s : "peek"));
+    setSheet("detail");
   }, []);
 
   const clearSelection = () => {
     setSelectedId(null);
-    setSheet((s) => (s === "peek" ? "min" : s));
+    setSheet((s) => (s === "detail" || s === "peek" ? "min" : s));
   };
 
   const locate = () => {
@@ -142,117 +165,156 @@ export default function LightsApp() {
   const total = spots.length;
   const done = useMemo(() => spots.filter((s) => hunted.has(s.id)).length, [hunted]);
 
-  // Heights the sheet can step through (the one-line bar only exists when a street is selected).
-  const steps = selected ? ORDER : ORDER.filter((s) => s !== "peek");
-  const step = (dir) => {
-    const i = Math.max(0, steps.indexOf(sheet));
-    setSheet(steps[Math.min(steps.length - 1, Math.max(0, i + dir))]);
+  // --- Sheet geometry (phone) ---
+  const H = Math.round(vh * 0.9);
+  const visibleFor = {
+    min: HANDLE_H + CONTROLS_H + safe,
+    peek: HANDLE_H + CONTROLS_H + BAR_H + safe,
+    detail: Math.min(detailH, Math.round(vh * 0.72)),
+    half: Math.round(vh * 0.55),
+    full: H,
   };
-  // Drag the handle up/down to resize; a tap toggles between collapsed and open.
+  const steps = selected ? ["min", "peek", "detail", "half", "full"] : ["min", "half", "full"];
+  const cur = steps.includes(sheet) ? sheet : "min";
+  const visible = Math.min(H, Math.max(visibleFor.min, visibleFor[cur] - (dragDy ?? 0)));
+  const sheetY = H - visible;
+
+  // Size "detail" to the details card.
+  useEffect(() => {
+    const el = cardWrap.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setDetailH(HANDLE_H + CONTROLS_H + el.offsetHeight + 12 + safe));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [selectedId, safe, isDesktop]);
+
+  // Show the top of the details card whenever a street is opened.
+  useEffect(() => {
+    if (!isDesktop && selectedId) scroller.current?.scrollTo({ top: 0 });
+  }, [selectedId, isDesktop, cur === "detail"]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // --- Drag the handle: the sheet follows your finger, then snaps with momentum ---
   const onPointerDown = (e) => {
-    drag.current = e.clientY;
+    dragRef.current = { y: e.clientY, t: performance.now(), dy: 0 };
+    setDragDy(0);
     e.currentTarget.setPointerCapture(e.pointerId);
   };
-  const onPointerUp = (e) => {
-    if (drag.current == null) return;
-    const dy = e.clientY - drag.current;
-    drag.current = null;
-    if (dy < -24) step(1);
-    else if (dy > 24) step(-1);
-    else setSheet((s) => (s === "min" || s === "peek" ? "half" : "min"));
+  const onPointerMove = (e) => {
+    const d = dragRef.current;
+    if (!d) return;
+    d.dy = e.clientY - d.y;
+    setDragDy(d.dy);
+  };
+  const endDrag = (e, cancelled) => {
+    const d = dragRef.current;
+    if (!d) return;
+    dragRef.current = null;
+    setDragDy(null);
+    if (cancelled) return;
+    const dt = Math.max(1, performance.now() - d.t);
+    if (Math.abs(d.dy) < 8 && dt < 400) {
+      // tap: collapse, or open
+      setSheet(cur === "min" || cur === "peek" ? (selected ? "detail" : "half") : "min");
+      return;
+    }
+    const velocity = d.dy / dt; // px per ms, down = positive
+    const projected = visibleFor[cur] - d.dy - velocity * 220;
+    let best = steps[0];
+    for (const s of steps) if (Math.abs(visibleFor[s] - projected) < Math.abs(visibleFor[best] - projected)) best = s;
+    setSheet(best);
   };
 
   const card = selected && (
-        <div className="mx-4 mb-3 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-3">
-          <SpotPhoto spot={selected} />
-          <div className="mb-2.5 flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <div className="font-medium">{selected.name || selected.street}</div>
-              <div className="text-sm text-white/60">{selected.name ? `${selected.street}, ` : ""}{selected.suburb}</div>
-              <SpotMeta spot={selected} />
-            </div>
-            <button onClick={clearSelection} aria-label="Close" className="-m-2 flex h-10 w-10 shrink-0 items-center justify-center text-white/60">
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-            {selected.link && (
-              <a href={selected.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-medium text-sky-300 underline-offset-2 hover:underline">
-                {linkLabel(selected.link)} <ExternalLink className="h-3 w-3" />
-              </a>
-            )}
-            <a href={sourceUrl(selected)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-white/50 underline-offset-2 hover:underline">
-              More on Brisbane Kids <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
-          <div className="flex gap-2">
-            <a
-              href={directionsUrl(selected)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-black active:scale-95"
-            >
-              <Navigation className="h-4 w-4" /> Navigate
-            </a>
-            <button
-              onClick={() => toggleHunted(selected.id)}
-              aria-pressed={hunted.has(selected.id)}
-              className={cn(
-                "flex h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-semibold active:scale-95",
-                hunted.has(selected.id) ? "bg-green-500 text-black" : "bg-white/15"
-              )}
-            >
-              <Check className="h-4 w-4" /> {hunted.has(selected.id) ? "Hunted!" : "Mark hunted"}
-            </button>
-          </div>
+    <div key={selected.id} ref={cardWrap} className="card-in mx-4 mb-3 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-3">
+      <SpotPhoto spot={selected} />
+      <div className="mb-2.5 flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="font-medium">{selected.name || selected.street}</div>
+          <div className="text-sm text-white/60">{selected.name ? `${selected.street}, ` : ""}{selected.suburb}</div>
+          <SpotMeta spot={selected} />
         </div>
+        <button onClick={clearSelection} aria-label="Close" className="-m-2 flex h-10 w-10 shrink-0 items-center justify-center text-white/60 active:scale-90">
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+      <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+        {selected.link && (
+          <a href={selected.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-medium text-sky-300 underline-offset-2 hover:underline">
+            {linkLabel(selected.link)} <ExternalLink className="h-3 w-3" />
+          </a>
+        )}
+        <a href={sourceUrl(selected)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-white/50 underline-offset-2 hover:underline">
+          More on Brisbane Kids <ExternalLink className="h-3 w-3" />
+        </a>
+      </div>
+      <div className="flex gap-2">
+        <a
+          href={directionsUrl(selected)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-black transition-transform active:scale-95"
+        >
+          <Navigation className="h-4 w-4" /> Navigate
+        </a>
+        <button
+          onClick={() => toggleHunted(selected.id)}
+          aria-pressed={hunted.has(selected.id)}
+          className={cn(
+            "flex h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all active:scale-95",
+            hunted.has(selected.id) ? "bg-green-500 text-black" : "bg-white/15"
+          )}
+        >
+          <Check className="h-4 w-4" /> {hunted.has(selected.id) ? "Hunted!" : "Mark hunted"}
+        </button>
+      </div>
+    </div>
   );
 
-  const compact = sheet === "min" || sheet === "peek";
-  const wasCompact = useRef(true);
-  useEffect(() => {
-    // Opening the panel on a phone: show the details card at the top.
-    if (wasCompact.current && !compact) scroller.current?.scrollTo({ top: 0 });
-    wasCompact.current = compact;
-  }, [compact]);
-  const hide = compact ? "max-md:hidden" : "";
+  const showTitle = cur === "half" || cur === "full";
+  const collapsed = cur === "min" || cur === "peek";
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-[#0b0b10] text-white md:flex">
+    <div className="relative h-dvh w-full overflow-clip bg-[#0a0a0a] text-white md:flex">
+      <div ref={probe} aria-hidden className="pointer-events-none fixed left-0 top-0 h-0 w-0 pb-[env(safe-area-inset-bottom)]" />
+
       <div className="absolute inset-0 md:static md:order-2 md:flex-1">
-        <MapView spots={spots} hunted={hunted} selectedId={selectedId} userPos={userPos} onSelect={select} />
+        <MapView spots={spots} hunted={hunted} selectedId={selectedId} userPos={userPos} onSelect={select} bottomInset={isDesktop ? 0 : visibleFor.detail} />
       </div>
 
       <section
+        style={{ "--sheet-h": `${H}px`, "--sheet-y": `${sheetY}px` }}
         className={cn(
-          "absolute inset-x-0 bottom-0 z-[1000] flex flex-col rounded-t-3xl border-t border-white/10 bg-[#14141c]/95 shadow-[0_-8px_30px_rgba(0,0,0,.5)] backdrop-blur-xl transition-[height] duration-200",
-          "pb-[env(safe-area-inset-bottom)]",
-          SHEET[sheet],
-          "md:static md:order-1 md:!h-full md:w-[400px] md:rounded-none md:border-r md:border-t-0 md:shadow-none"
+          "absolute inset-x-0 bottom-0 z-[1000] flex h-[var(--sheet-h)] translate-y-[var(--sheet-y)] flex-col rounded-t-[28px] border-t border-white/10 bg-[#141414]/95 shadow-[0_-10px_40px_rgba(0,0,0,.55)] backdrop-blur-xl will-change-transform",
+          "transition-transform duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+          dragDy !== null && "!transition-none",
+          "md:static md:order-1 md:!h-full md:w-[400px] md:translate-y-0 md:rounded-none md:border-r md:border-t-0 md:shadow-none"
         )}
         aria-label="Light locations"
       >
         <div
-          className="flex shrink-0 touch-none cursor-grab justify-center pb-2 pt-3 md:hidden"
+          className="flex shrink-0 touch-none cursor-grab select-none items-start justify-center pt-3 md:hidden"
+          style={{ height: HANDLE_H }}
           onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
+          onPointerMove={onPointerMove}
+          onPointerUp={(e) => endDrag(e, false)}
+          onPointerCancel={(e) => endDrag(e, true)}
           role="button"
           aria-label="Resize panel"
         >
           <span className="h-1.5 w-10 rounded-full bg-white/25" />
         </div>
 
-        <div className={cn("shrink-0 px-4 pt-1 md:pt-5", hide)}>
+        <div className={cn("shrink-0 px-4 pt-1 md:block md:pt-5", !showTitle && "max-md:hidden")}>
           <div className="mb-2.5 flex items-baseline justify-between">
             <h1 className="text-lg font-semibold tracking-tight">🎄 Light Hunt <span className="text-red-400">2026</span></h1>
             <span className="text-xs text-white/60" aria-live="polite">{done}/{total} hunted</span>
           </div>
           <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full rounded-full bg-gradient-to-r from-red-400 to-green-400 transition-all" style={{ width: `${(done / total) * 100}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-red-400 to-green-400 transition-all duration-500" style={{ width: `${(done / total) * 100}%` }} />
           </div>
         </div>
 
-        <div className="shrink-0 px-4 pb-3">
+        <div className="shrink-0 px-4 pb-3" style={isDesktop ? undefined : { height: CONTROLS_H }}>
           <div className="flex gap-2">
             <label className="relative flex-1">
               <span className="sr-only">Search streets or suburbs</span>
@@ -262,9 +324,9 @@ export default function LightsApp() {
                 inputMode="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                onFocus={() => setSheet((s) => (s === "min" || s === "peek" ? "half" : s))}
+                onFocus={() => setSheet((s) => (s === "min" || s === "peek" || s === "detail" ? "half" : s))}
                 placeholder="Search street or suburb"
-                className="h-11 w-full rounded-xl bg-white/10 pl-9 pr-9 text-base outline-none placeholder:text-white/40 focus:ring-2 focus:ring-red-400/60"
+                className="h-11 w-full rounded-xl bg-white/10 pl-9 pr-9 text-base outline-none transition-shadow placeholder:text-white/40 focus:ring-2 focus:ring-red-400/60"
               />
               {query && (
                 <button onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-white/60">
@@ -275,7 +337,7 @@ export default function LightsApp() {
             <button
               onClick={locate}
               disabled={locating}
-              className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-blue-500 px-3.5 text-sm font-medium active:scale-95 disabled:opacity-60"
+              className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-blue-500 px-3.5 text-sm font-medium transition-transform active:scale-95 disabled:opacity-60"
             >
               <Crosshair className={cn("h-4 w-4", locating && "animate-spin")} />
               Near me
@@ -285,9 +347,9 @@ export default function LightsApp() {
         </div>
 
         {/* One-line bar for the selected street (phone, collapsed) */}
-        {selected && sheet === "peek" && (
-          <div className="mx-3 mb-3 flex shrink-0 items-center gap-1 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-1.5 md:hidden">
-            <button onClick={() => setSheet("half")} className="min-w-0 flex-1 px-2 py-1 text-left" aria-label="Show details">
+        {selected && cur === "peek" && (
+          <div className="card-in mx-3 mb-3 flex shrink-0 items-center gap-1 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-1.5 md:hidden">
+            <button onClick={() => setSheet("detail")} className="min-w-0 flex-1 px-2 py-1 text-left" aria-label="Show details">
               <div className="truncate text-sm font-medium">{selected.name || selected.street}</div>
               <div className="truncate text-xs text-white/60">
                 <span className={TONES[displayStatus(selected).tone]}>{displayStatus(selected).label}</span>
@@ -299,7 +361,7 @@ export default function LightsApp() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Navigate"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-black active:scale-95"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-black transition-transform active:scale-90"
             >
               <Navigation className="h-5 w-5" />
             </a>
@@ -307,7 +369,7 @@ export default function LightsApp() {
               onClick={() => toggleHunted(selected.id)}
               aria-pressed={hunted.has(selected.id)}
               aria-label={hunted.has(selected.id) ? "Unmark hunted" : "Mark hunted"}
-              className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl active:scale-95", hunted.has(selected.id) ? "bg-green-500 text-black" : "bg-white/15")}
+              className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all active:scale-90", hunted.has(selected.id) ? "bg-green-500 text-black" : "bg-white/15")}
             >
               <Check className="h-5 w-5" />
             </button>
@@ -317,19 +379,23 @@ export default function LightsApp() {
           </div>
         )}
 
-        {isDesktop && card && <div className="shrink-0">{card}</div>}
+        {isDesktop && card}
 
-        {/* Details + list scroll together (phone); on desktop the card stays pinned above */}
-        <div ref={scroller} className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", hide)}>
+        {/* Details + list. Off-screen parts of the sheet are padded so every row can scroll into view. */}
+        <div
+          ref={scroller}
+          className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain md:!pb-0", collapsed && "max-md:invisible")}
+          style={{ paddingBottom: isDesktop ? 0 : Math.max(0, H - visibleFor[cur]) + safe }}
+        >
           {!isDesktop && card}
 
-          <div className="sticky top-0 z-10 flex gap-2 bg-[#14141c] px-4 pb-2 pt-1" role="group" aria-label="Filter">
+          <div className="sticky top-0 z-10 flex gap-2 bg-[#141414] px-4 pb-2 pt-1" role="group" aria-label="Filter">
             {FILTERS.map(([key, label]) => (
               <button
                 key={key}
                 onClick={() => setFilter(key)}
                 aria-pressed={filter === key}
-                className={cn("h-9 rounded-full px-4 text-sm", filter === key ? "bg-white text-black" : "bg-white/10 text-white/80")}
+                className={cn("h-9 rounded-full px-4 text-sm transition-colors duration-200", filter === key ? "bg-white text-black" : "bg-white/10 text-white/80")}
               >
                 {label}
               </button>
@@ -343,9 +409,9 @@ export default function LightsApp() {
               const showSuburb = !userPos && (i === 0 || rows[i - 1].suburb !== s.suburb);
               return (
                 <li key={s.id}>
-                  {showSuburb && <div className="sticky top-12 bg-[#14141c] px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-white/40">{s.suburb}</div>}
-                  <div className={cn("flex items-center rounded-xl", s.id === selectedId && "bg-amber-300/10")}>
-                    <button onClick={() => select(s.id)} className="flex min-h-12 min-w-0 flex-1 flex-col justify-center px-3 py-1.5 text-left">
+                  {showSuburb && <div className="sticky top-12 bg-[#141414] px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-white/40">{s.suburb}</div>}
+                  <div className={cn("flex items-center rounded-xl transition-colors duration-200", s.id === selectedId && "bg-amber-300/10")}>
+                    <button onClick={() => select(s.id)} className="flex min-h-12 min-w-0 flex-1 flex-col justify-center rounded-xl px-3 py-1.5 text-left transition-colors active:bg-white/10">
                       <span className={cn("truncate text-[15px]", isDone && "text-white/50 line-through")}>{s.name ? `${s.name} · ${s.street}` : s.street}</span>
                       <span className="truncate text-xs text-white/50">
                         {userPos ? `${s.suburb}${s.km != null ? ` · ${formatDistance(s.km)}` : ""} · ` : ""}
@@ -358,9 +424,9 @@ export default function LightsApp() {
                       onClick={() => toggleHunted(s.id)}
                       aria-label={isDone ? `Unmark ${s.street}` : `Mark ${s.street} hunted`}
                       aria-pressed={isDone}
-                      className="flex h-12 w-12 shrink-0 items-center justify-center"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center active:scale-90"
                     >
-                      <span className={cn("flex h-7 w-7 items-center justify-center rounded-full border", isDone ? "border-green-400 bg-green-400 text-black" : "border-white/30")}>
+                      <span className={cn("flex h-7 w-7 items-center justify-center rounded-full border transition-all duration-200", isDone ? "scale-105 border-green-400 bg-green-400 text-black" : "border-white/30")}>
                         {isDone && <Check className="h-4 w-4" />}
                       </span>
                     </button>
@@ -380,12 +446,6 @@ export default function LightsApp() {
             </li>
           </ul>
         </div>
-
-        {sheet === "min" && (
-          <button onClick={() => setSheet("half")} className="flex shrink-0 items-center justify-center gap-1 pb-2 text-xs text-white/50 md:hidden">
-            <ChevronUp className="h-4 w-4" /> Show {rows.length} {filter === "now" ? "on now" : "streets"}
-          </button>
-        )}
       </section>
     </div>
   );

@@ -5,11 +5,13 @@ import "leaflet/dist/leaflet.css";
 const COLORS = { todo: "#f87171", hunted: "#4ade80", selected: "#fbbf24" };
 
 // Leaflet is imported lazily inside the effect so it never blocks first paint.
-export default function MapView({ spots, hunted, selectedId, userPos, onSelect }) {
+export default function MapView({ spots, hunted, selectedId, userPos, onSelect, bottomInset = 0 }) {
   const el = useRef(null);
   const state = useRef({ L: null, map: null, markers: new Map(), user: null });
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const insetRef = useRef(bottomInset);
+  insetRef.current = bottomInset;
   const latest = useRef({ hunted, selectedId });
   latest.current = { hunted, selectedId };
 
@@ -39,7 +41,7 @@ export default function MapView({ spots, hunted, selectedId, userPos, onSelect }
 
       const located = spots.filter((s) => s.lat != null);
       located.forEach((s) => {
-        const m = L.circleMarker([s.lat, s.lon], { radius: 8, weight: 2, color: "#0b0b10", fillOpacity: 0.95 });
+        const m = L.circleMarker([s.lat, s.lon], { radius: 8, weight: 2, color: "#0a0a0a", fillOpacity: 0.95 });
         m.on("click", () => onSelectRef.current(s.id));
         m.addTo(map);
         state.current.markers.set(s.id, m);
@@ -67,7 +69,12 @@ export default function MapView({ spots, hunted, selectedId, userPos, onSelect }
   useEffect(() => {
     const { map, markers } = state.current;
     const m = selectedId && markers.get(selectedId);
-    if (map && m) map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 16), { duration: 0.8 });
+    if (map && m) {
+      // Centre the pin in the part of the map that isn't covered by the bottom sheet.
+      const z = Math.max(map.getZoom(), 16);
+      const target = map.unproject(map.project(m.getLatLng(), z).add([0, insetRef.current / 2]), z);
+      map.flyTo(target, z, { duration: 0.8 });
+    }
   }, [selectedId]);
 
   useEffect(() => {
@@ -79,5 +86,5 @@ export default function MapView({ spots, hunted, selectedId, userPos, onSelect }
     }).addTo(map);
   }, [userPos]);
 
-  return <div ref={el} className="h-full w-full bg-[#0b0b10]" aria-label="Map of Christmas light streets" />;
+  return <div ref={el} className="h-full w-full bg-[#0a0a0a]" aria-label="Map of Christmas light streets" />;
 }
