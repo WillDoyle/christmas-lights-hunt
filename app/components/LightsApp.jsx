@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronUp, Clock, Crosshair, ExternalLink, Navigation, Search, X } from "lucide-react";
-import { directionsUrl, displayStatus, distanceKm, formatDistance, sourceUrl, spots } from "@/lib/spots";
+import { directionsUrl, displayStatus, distanceKm, formatDistance, photoUrl, sourceUrl, spots } from "@/lib/spots";
 import { cn } from "@/lib/utils";
 import img1 from "@/public/merry-christmas-1.webp";
 import img2 from "@/public/merry-christmas-2.webp";
@@ -24,6 +24,25 @@ const FILTERS = [
 ];
 // peek = just search + selected card, half/full = list visible (mobile bottom sheet only)
 const SHEET = { peek: "h-auto", half: "h-[52dvh]", full: "h-[88dvh]" };
+
+function SpotPhoto({ spot }) {
+  const [failed, setFailed] = useState(false);
+  const src = photoUrl(spot);
+  useEffect(() => setFailed(false), [spot.id]);
+  if (!src || failed) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={`${spot.name || spot.street}, ${spot.suburb}`}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="mb-2.5 h-32 w-full rounded-xl bg-white/5 object-cover md:h-44"
+    />
+  );
+}
 
 function SpotMeta({ spot }) {
   const st = displayStatus(spot);
@@ -185,6 +204,7 @@ export default function LightsApp() {
 
         {selected && (
           <div className="mx-4 mb-3 shrink-0 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-3">
+            <SpotPhoto spot={selected} />
             <div className="mb-2.5 flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="truncate font-medium">{selected.name || selected.street}</div>
