@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, Clock, Crosshair, ExternalLink, Navigation, Search, X } from "lucide-react";
 import { directionsUrl, displayStatus, distanceKm, formatDistance, linkLabel, photoUrl, sourceUrl, spots, STAR_LABELS, tagChips } from "@/lib/spots";
 import { cn } from "@/lib/utils";
@@ -95,6 +95,7 @@ export default function LightsApp() {
   const [filter, setFilter] = useState("now");
   const [hunted, setHunted] = useState(() => new Set());
   const [selectedId, setSelectedId] = useState(null);
+  const [listSelection, setListSelection] = useState(false);
   const [userPos, setUserPos] = useState(null);
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState("");
@@ -108,6 +109,9 @@ export default function LightsApp() {
   const scroller = useRef(null);
   const probe = useRef(null);
   const cardWrap = useRef(null);
+  const filters = useRef(null);
+  const expandedRow = useRef(null);
+  const listAnchor = useRef(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -141,15 +145,42 @@ export default function LightsApp() {
     });
   }, []);
 
-  // Tapping a street (pin or list) opens its details straight away.
+  // Map pins and nearby locations open the map's details view.
   const select = useCallback((id) => {
     setSelectedId(id);
+    setListSelection(false);
     setSheet("detail");
   }, []);
 
+  const rememberListRow = (row, reveal) => {
+    if (!row || !scroller.current) return;
+    listAnchor.current = {
+      row,
+      offset: row.getBoundingClientRect().top - scroller.current.getBoundingClientRect().top,
+      reveal,
+    };
+  };
+
   const clearSelection = () => {
+    if (listSelection) {
+      rememberListRow(expandedRow.current, false);
+      expandedRow.current?.focus({ preventScroll: true });
+    } else {
+      setSheet((s) => (s === "detail" || s === "peek" ? "min" : s));
+    }
     setSelectedId(null);
-    setSheet((s) => (s === "detail" || s === "peek" ? "min" : s));
+    setListSelection(false);
+  };
+
+  const selectListRow = (id, row) => {
+    if (listSelection && selectedId === id) {
+      clearSelection();
+      return;
+    }
+    rememberListRow(row, true);
+    setSelectedId(id);
+    setListSelection(true);
+    setSheet((s) => (s === "full" ? s : "half"));
   };
 
   const locate = () => {
@@ -198,7 +229,8 @@ export default function LightsApp() {
     half: Math.round(vh * 0.55),
     full: H,
   };
-  const steps = selected ? ["min", "peek", "detail", "half", "full"] : ["min", "half", "full"];
+  const mapSelection = selected && !listSelection;
+  const steps = mapSelection ? ["min", "peek", "detail", "half", "full"] : ["min", "half", "full"];
   const cur = steps.includes(sheet) ? sheet : "min";
   const visible = Math.min(H, Math.max(visibleFor.min, visibleFor[cur] - (dragDy ?? 0)));
   const sheetY = H - visible;
@@ -206,16 +238,53 @@ export default function LightsApp() {
   // Size "detail" to the details card.
   useEffect(() => {
     const el = cardWrap.current;
-    if (!el) return;
+    if (!el || listSelection) return;
     const ro = new ResizeObserver(() => setDetailH(HANDLE_H + CONTROLS_H + el.offsetHeight + 12 + safe));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [selectedId, safe, isDesktop]);
+  }, [selectedId, listSelection, safe, isDesktop]);
 
-  // Show the top of the details card whenever a street is opened.
+  // Anchor the tapped row when a card opens or closes. Grow the phone sheet
+  // if the expanded row would not fit in its current view.
+  useLayoutEffect(() => {
+    const anchor = listAnchor.current;
+    const el = scroller.current;
+    if (!anchor || !el) return;
+    if (!anchor.row.isConnected) {
+      listAnchor.current = null;
+      return;
+    }
+
+    const filterHeight = filters.current?.offsetHeight ?? 0;
+    const suburbHeading = anchor.row.parentElement.previousElementSibling;
+    const topOffset = filterHeight + (suburbHeading?.offsetHeight ?? 0);
+    let offset = Math.max(topOffset, anchor.offset);
+    if (anchor.reveal && cardWrap.current) {
+      const viewportHeight = el.clientHeight - parseFloat(getComputedStyle(el).paddingBottom);
+      const expandedHeight = anchor.row.offsetHeight + cardWrap.current.offsetHeight;
+      if (!isDesktop && cur !== "full" && expandedHeight > viewportHeight - topOffset) {
+        setSheet("full");
+        return;
+      }
+      offset = Math.max(topOffset, Math.min(offset, viewportHeight - expandedHeight));
+    }
+
+    // Compensate for a previous card being removed above this row before paint.
+    const currentOffset = anchor.row.getBoundingClientRect().top - el.getBoundingClientRect().top;
+    el.scrollTop += currentOffset - anchor.offset;
+    const anchoredOffset = anchor.row.getBoundingClientRect().top - el.getBoundingClientRect().top;
+    const adjustment = anchoredOffset - offset;
+    if (Math.abs(adjustment) > 1) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollBy({ top: adjustment, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+    listAnchor.current = null;
+  }, [selectedId, listSelection, cur, isDesktop]);
+
+  // Only map selections use the details card at the top of the drawer.
   useEffect(() => {
-    if (!isDesktop && selectedId) scroller.current?.scrollTo({ top: 0 });
-  }, [selectedId, isDesktop, cur === "detail"]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!isDesktop && mapSelection && cur === "detail") scroller.current?.scrollTo({ top: 0 });
+  }, [mapSelection, isDesktop, cur]);
 
   // --- Drag the handle: the sheet follows your finger, then snaps with momentum ---
   const onPointerDown = (e) => {
@@ -238,7 +307,7 @@ export default function LightsApp() {
     const dt = Math.max(1, performance.now() - d.t);
     if (Math.abs(d.dy) < 8 && dt < 400) {
       // tap: collapse, or open
-      setSheet(cur === "min" || cur === "peek" ? (selected ? "detail" : "half") : "min");
+      setSheet(cur === "min" || cur === "peek" ? (mapSelection ? "detail" : "half") : "min");
       return;
     }
     const velocity = d.dy / dt; // px per ms, down = positive
@@ -249,7 +318,7 @@ export default function LightsApp() {
   };
 
   const card = selected && (
-    <div key={selected.id} ref={cardWrap} className="card-in mx-4 mb-3 rounded-2xl border border-border bg-white/[0.04] p-3">
+    <div key={selected.id} ref={cardWrap} className={cn("card-in mb-3 rounded-2xl border border-border bg-white/[0.04] p-3", listSelection ? "mx-2" : "mx-4")}>
       <SpotPhoto spot={selected} />
       <div className="mb-2.5 flex items-start justify-between gap-2">
         <div className="min-w-0">
@@ -404,7 +473,7 @@ export default function LightsApp() {
           </div>
         )}
 
-        {isDesktop && card}
+        {isDesktop && !listSelection && card}
 
         {/* Details + list. Off-screen parts of the sheet are padded so every row can scroll into view. */}
         <div
@@ -412,9 +481,9 @@ export default function LightsApp() {
           className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain md:!pb-0", collapsed && "max-md:invisible")}
           style={{ paddingBottom: isDesktop ? 0 : Math.max(0, H - visibleFor[cur]) + safe }}
         >
-          {!isDesktop && card}
+          {!isDesktop && !listSelection && card}
 
-          <div className="sticky top-0 z-10 flex gap-2 overflow-x-auto bg-[#141414] px-4 pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter">
+          <div ref={filters} className="sticky top-0 z-10 flex gap-2 overflow-x-auto bg-[#141414] px-4 pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter">
             {FILTERS.map(([key, label]) => (
               <button
                 key={key}
@@ -431,12 +500,13 @@ export default function LightsApp() {
             {rows.length === 0 && <li className="px-3 py-8 text-center text-sm text-white/50">No matches.</li>}
             {rows.map((s, i) => {
               const isDone = hunted.has(s.id);
+              const isExpanded = listSelection && s.id === selectedId;
               const showSuburb = !userPos && (i === 0 || rows[i - 1].suburb !== s.suburb);
               return (
                 <li key={s.id}>
                   {showSuburb && <div className="sticky top-12 bg-[#141414] px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-white/40">{s.suburb}</div>}
                   <div className={cn("flex items-center rounded-xl transition-colors duration-200", s.id === selectedId && "bg-accent")}>
-                    <button onClick={() => select(s.id)} className="flex min-h-12 min-w-0 flex-1 flex-col justify-center rounded-xl px-3 py-1.5 text-left transition-colors active:bg-white/10">
+                    <button ref={isExpanded ? expandedRow : null} onClick={(e) => selectListRow(s.id, e.currentTarget)} aria-expanded={isExpanded} className="flex min-h-12 min-w-0 flex-1 flex-col justify-center rounded-xl px-3 py-1.5 text-left transition-colors active:bg-white/10">
                       <span className={cn("truncate text-[15px]", isDone && "text-white/50 line-through")}>{s.name ? `${s.name} · ${s.street}` : s.street}</span>
                       <span className="truncate text-xs text-white/50">
                         {userPos ? `${s.suburb}${s.km != null ? ` · ${formatDistance(s.km)}` : ""} · ` : ""}
@@ -457,6 +527,7 @@ export default function LightsApp() {
                       </span>
                     </button>
                   </div>
+                  {isExpanded && card}
                 </li>
               );
             })}
