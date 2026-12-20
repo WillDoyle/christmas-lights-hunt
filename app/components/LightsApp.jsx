@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, Clock, Crosshair, ExternalLink, Navigation, Search, X } from "lucide-react";
 import { directionsUrl, displayStatus, distanceKm, formatDistance, linkLabel, photoUrl, sourceUrl, spots, STAR_LABELS, tagChips } from "@/lib/spots";
@@ -75,7 +76,7 @@ function Rating({ spot }) {
           ))}
         </div>
       )}
-      <p className="mt-2 text-[11px] leading-snug text-white/40">Our own score from what the listing says it offers, not reviews.</p>
+      <p className="mt-2 text-[11px] leading-snug text-white/40">{spot.photoStars > 0 ? "Our own score based on the listing features and display photo." : "Our own score based on the listing features."}</p>
     </div>
   );
 }
@@ -401,7 +402,10 @@ export default function LightsApp() {
         <div className={cn("shrink-0 px-4 pt-1 md:block md:pt-5", !showTitle && "max-md:hidden")}>
           <div className="mb-2.5 flex items-baseline justify-between">
             <h1 className="text-lg font-semibold tracking-tight">🎄 Light Hunt <span className="text-red-400">2026</span></h1>
-            <span className="text-xs text-white/60" aria-live="polite">{done}/{total} hunted</span>
+            <div className="flex items-baseline gap-2">
+              <Link href="/review" className="text-xs font-medium text-white/70 underline-offset-2 hover:underline" aria-label="Review location photos and ratings">Photos</Link>
+              <span className="whitespace-nowrap text-xs text-white/60" aria-live="polite">{done}/{total} hunted</span>
+            </div>
           </div>
           <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-gradient-to-r from-red-400 to-green-400 transition-all duration-500" style={{ width: `${(done / total) * 100}%` }} />
