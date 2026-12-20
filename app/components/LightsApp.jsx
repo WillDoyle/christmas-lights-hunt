@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Clock, Crosshair, ExternalLink, Navigation, Search, X } from "lucide-react";
-import { directionsUrl, displayStatus, distanceKm, formatDistance, linkLabel, photoUrl, sourceUrl, spots } from "@/lib/spots";
+import { directionsUrl, displayStatus, distanceKm, formatDistance, linkLabel, photoUrl, sourceUrl, spots, STAR_LABELS, tagChips } from "@/lib/spots";
 import { cn } from "@/lib/utils";
 import img1 from "@/public/merry-christmas-1.webp";
 import img2 from "@/public/merry-christmas-2.webp";
@@ -18,6 +18,7 @@ const STORAGE_KEY = "clh-2026-hunted";
 const TONES = { on: "text-green-400", soon: "text-amber-300", off: "text-white/40", unknown: "text-white/40" };
 const FILTERS = [
   ["now", "On now"],
+  ["top", "Top picks"],
   ["all", "All"],
   ["todo", "To visit"],
   ["done", "Hunted"],
@@ -53,6 +54,29 @@ function SpotPhoto({ spot }) {
         state === "loaded" ? "opacity-100" : "opacity-0"
       )}
     />
+  );
+}
+
+function Rating({ spot }) {
+  const chips = tagChips(spot);
+  if (!spot.stars && chips.length === 0) return null;
+  return (
+    <div className="mt-2.5 border-t border-white/10 pt-2.5">
+      {spot.stars > 0 && (
+        <div className="mb-1.5 flex items-center gap-2 text-xs">
+          <span className="tracking-widest text-white" aria-label={`${spot.stars} out of 3 stars`}>{"★".repeat(spot.stars)}<span className="text-white/20">{"★".repeat(3 - spot.stars)}</span></span>
+          <span className="font-medium text-white">{STAR_LABELS[spot.stars]}</span>
+        </div>
+      )}
+      {chips.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {chips.map((c) => (
+            <span key={c} className="rounded-full bg-secondary px-2 py-0.5 text-[11px] text-secondary-foreground">{c}</span>
+          ))}
+        </div>
+      )}
+      <p className="mt-2 text-[11px] leading-snug text-white/40">Our own score from what the listing says it offers, not reviews.</p>
+    </div>
   );
 }
 
@@ -155,7 +179,7 @@ export default function LightsApp() {
     const q = query.trim().toLowerCase();
     let list = spots
       .filter((s) => !q || s.street.toLowerCase().includes(q) || s.suburb.toLowerCase().includes(q) || s.name.toLowerCase().includes(q))
-      .filter((s) => (filter === "all" ? true : filter === "now" ? displayStatus(s).on : filter === "done" ? hunted.has(s.id) : !hunted.has(s.id)))
+      .filter((s) => (filter === "all" ? true : filter === "now" ? displayStatus(s).on : filter === "top" ? s.stars === 3 : filter === "done" ? hunted.has(s.id) : !hunted.has(s.id)))
       .map((s) => ({ ...s, km: userPos && s.lat != null ? distanceKm(userPos, s) : null }));
     if (userPos) list.sort((a, b) => (a.km ?? 1e9) - (b.km ?? 1e9));
     return list;
@@ -237,6 +261,7 @@ export default function LightsApp() {
           <X className="h-4 w-4" />
         </button>
       </div>
+      <div className="mb-3 -mt-0.5"><Rating spot={selected} /></div>
       <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
         {selected.link && (
           <a href={selected.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-medium text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white">
@@ -389,13 +414,13 @@ export default function LightsApp() {
         >
           {!isDesktop && card}
 
-          <div className="sticky top-0 z-10 flex gap-2 bg-[#141414] px-4 pb-2 pt-1" role="group" aria-label="Filter">
+          <div className="sticky top-0 z-10 flex gap-2 overflow-x-auto bg-[#141414] px-4 pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter">
             {FILTERS.map(([key, label]) => (
               <button
                 key={key}
                 onClick={() => setFilter(key)}
                 aria-pressed={filter === key}
-                className={cn("h-9 rounded-full px-4 text-sm transition-colors duration-200", filter === key ? "bg-white text-black" : "bg-white/10 text-white/80")}
+                className={cn("h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-sm transition-colors duration-200", filter === key ? "bg-white text-black" : "bg-white/10 text-white/80")}
               >
                 {label}
               </button>
@@ -415,6 +440,7 @@ export default function LightsApp() {
                       <span className={cn("truncate text-[15px]", isDone && "text-white/50 line-through")}>{s.name ? `${s.name} · ${s.street}` : s.street}</span>
                       <span className="truncate text-xs text-white/50">
                         {userPos ? `${s.suburb}${s.km != null ? ` · ${formatDistance(s.km)}` : ""} · ` : ""}
+                        {s.stars > 0 && <span className="text-white/80">{"★".repeat(s.stars)} · </span>}
                         <span className={TONES[displayStatus(s).tone]}>{displayStatus(s).label}</span>
                         {s.times ? ` · ${s.times}` : ""}
                         {s.lat == null ? " · pin not found" : ""}
