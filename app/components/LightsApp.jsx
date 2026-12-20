@@ -2,8 +2,8 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronUp, Crosshair, Navigation, Search, X } from "lucide-react";
-import { directionsUrl, distanceKm, formatDistance, spots } from "@/lib/spots";
+import { Check, ChevronUp, Clock, Crosshair, ExternalLink, Navigation, Search, X } from "lucide-react";
+import { directionsUrl, displayStatus, distanceKm, formatDistance, sourceUrl, spots } from "@/lib/spots";
 import { cn } from "@/lib/utils";
 import img1 from "@/public/merry-christmas-1.webp";
 import img2 from "@/public/merry-christmas-2.webp";
@@ -15,7 +15,9 @@ const MapView = dynamic(() => import("./MapView"), {
 });
 
 const STORAGE_KEY = "clh-2026-hunted";
+const TONES = { on: "text-green-400", soon: "text-amber-300", off: "text-white/40", unknown: "text-white/40" };
 const FILTERS = [
+  ["now", "On now"],
   ["all", "All"],
   ["todo", "To visit"],
   ["done", "Hunted"],
@@ -23,9 +25,19 @@ const FILTERS = [
 // peek = just search + selected card, half/full = list visible (mobile bottom sheet only)
 const SHEET = { peek: "h-auto", half: "h-[52dvh]", full: "h-[88dvh]" };
 
+function SpotMeta({ spot }) {
+  const st = displayStatus(spot);
+  return (
+    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
+      <span className={cn("font-medium", TONES[st.tone])}>{st.label}</span>
+      {spot.times && <span className="flex items-center gap-1 text-white/60"><Clock className="h-3 w-3" />{spot.times}</span>}
+    </div>
+  );
+}
+
 export default function LightsApp() {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState("now");
   const [hunted, setHunted] = useState(() => new Set());
   const [selectedId, setSelectedId] = useState(null);
   const [userPos, setUserPos] = useState(null);
@@ -82,7 +94,7 @@ export default function LightsApp() {
     const q = query.trim().toLowerCase();
     let list = spots
       .filter((s) => !q || s.street.toLowerCase().includes(q) || s.suburb.toLowerCase().includes(q))
-      .filter((s) => (filter === "all" ? true : filter === "done" ? hunted.has(s.id) : !hunted.has(s.id)))
+      .filter((s) => (filter === "all" ? true : filter === "now" ? displayStatus(s).on : filter === "done" ? hunted.has(s.id) : !hunted.has(s.id)))
       .map((s) => ({ ...s, km: userPos && s.lat != null ? distanceKm(userPos, s) : null }));
     if (userPos) list.sort((a, b) => (a.km ?? 1e9) - (b.km ?? 1e9));
     return list;
@@ -90,7 +102,7 @@ export default function LightsApp() {
 
   const selected = selectedId ? spots.find((s) => s.id === selectedId) : null;
   const total = spots.length;
-  const done = hunted.size;
+  const done = useMemo(() => spots.filter((s) => hunted.has(s.id)).length, [hunted]);
 
   // Swipe the handle up/down to resize the sheet.
   const onPointerDown = (e) => { dragY.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); };
@@ -175,13 +187,17 @@ export default function LightsApp() {
           <div className="mx-4 mb-3 shrink-0 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-3">
             <div className="mb-2.5 flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="truncate font-medium">{selected.street}</div>
-                <div className="text-sm text-white/60">{selected.suburb}</div>
+                <div className="truncate font-medium">{selected.name || selected.street}</div>
+                <div className="text-sm text-white/60">{selected.name ? `${selected.street}, ` : ""}{selected.suburb}</div>
+                <SpotMeta spot={selected} />
               </div>
               <button onClick={() => setSelectedId(null)} aria-label="Close" className="-m-2 flex h-10 w-10 items-center justify-center text-white/60">
                 <X className="h-4 w-4" />
               </button>
             </div>
+            <a href={sourceUrl(selected)} target="_blank" rel="noopener noreferrer" className="mb-2.5 flex items-center gap-1 text-xs text-white/50 underline-offset-2 hover:underline">
+              Photos &amp; more info on Brisbane Kids <ExternalLink className="h-3 w-3" />
+            </a>
             <div className="flex gap-2">
               <a
                 href={directionsUrl(selected)}
@@ -229,9 +245,12 @@ export default function LightsApp() {
                     {showSuburb && <div className="sticky top-0 bg-[#14141c] px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-white/40">{s.suburb}</div>}
                     <div className={cn("flex items-center rounded-xl", s.id === selectedId && "bg-amber-300/10")}>
                       <button onClick={() => select(s.id)} className="flex min-h-12 min-w-0 flex-1 flex-col justify-center px-3 py-1.5 text-left">
-                        <span className={cn("truncate text-[15px]", isDone && "text-white/50 line-through")}>{s.street}</span>
+                        <span className={cn("truncate text-[15px]", isDone && "text-white/50 line-through")}>{s.name ? `${s.name} · ${s.street}` : s.street}</span>
                         <span className="truncate text-xs text-white/50">
-                          {userPos ? `${s.suburb}${s.km != null ? ` · ${formatDistance(s.km)}` : ""}` : s.lat == null ? "location not found" : ""}
+                          {userPos ? `${s.suburb}${s.km != null ? ` · ${formatDistance(s.km)}` : ""} · ` : ""}
+                          <span className={TONES[displayStatus(s).tone]}>{displayStatus(s).label}</span>
+                          {s.times ? ` · ${s.times}` : ""}
+                          {s.lat == null ? " · pin not found" : ""}
                         </span>
                       </button>
                       <button

@@ -1,0 +1,463 @@
+# Source: https://brisbanekids.com.au/christmas-lights-brisbane/ regional pages (2026)
+# format: suburb|address|start|end|times|name|region     (start/end like "28 Nov"; blank = not listed)
+# --- North Brisbane ---
+Albany Creek|10 Longreef Court|28 Nov|31 Dec|6:45–10:30pm|Christmas Wonderland|north-brisbane
+Alderley|20 Eagle Street|2 Dec|25 Dec|6–9pm|Eagle Street|north-brisbane
+Alderley|29 Billington Street|27 Nov|2 Jan|6–10pm|Bows on Billington|north-brisbane
+Ashgrove|7 Broadbent Street|1 Dec|25 Dec|7–9:30pm|Broadbent Street|north-brisbane
+Aspley|4 Strathdale Street|28 Nov|24 Dec|6–10pm|Xmas at Strathdale|north-brisbane
+Bald Hills|23 Arnica Crescent|27 Nov|25 Dec|6–10pm|Cook House|north-brisbane
+Bald Hills|17 Chevril Street|28 Nov|1 Jan|6–10pm|Dog & Friends|north-brisbane
+Bald Hills|167 Kluver Street|1 Dec|24 Dec|7–10pm|Kluver Street|north-brisbane
+Bald Hills|26 Feuerriegel Road|1 Dec|31 Dec|6–10pm|Schwartz Family Xmas|north-brisbane
+Banyo|4 Huron Street|4 Dec|23 Dec|7–9:30pm|Grandmas Christmas Garden|north-brisbane
+Beachmere|18 Progress Avenue|21 Nov|3 Jan|6–10pm|Christmas in Progress|north-brisbane
+Boondall|20 Thoms Avenue|1 Dec|31 Dec|5–10:30pm|Thoms Ave Christmas Lights|north-brisbane
+Bracken Ridge|11 Annie Street|28 Nov|31 Dec|6:30–9:30pm||north-brisbane
+Bracken Ridge|14 Lacaroo Street|14 Nov|28 Dec|6–10pm||north-brisbane
+Bracken Ridge|9 Annie Street|29 Nov||from 6pm|Annie Street|north-brisbane
+Bracken Ridge|72 Gawain Road|1 Dec|31 Dec|7–10pm|Aussie Christmas|north-brisbane
+Bracken Ridge|26 Village Way|||Dates not listed|Gingerbread Way|north-brisbane
+Bracken Ridge|7 Lavaine Street|1 Nov|31 Dec|6–9pm|Lavaine Street|north-brisbane
+Bracken Ridge|20 Pilgrim Place|6 Dec|3 Jan|6–10pm|Pilgrim Place|north-brisbane
+Bracken Ridge|39 Tarwarri Street|28 Nov|3 Jan|7–10:30pm|Santa Village|north-brisbane
+Bracken Ridge|18 Village Way|1 Dec|31 Dec|6–10pm (11pm weekends)|Village Way Lights|north-brisbane
+Bracken Ridge|38 Village Way|1 Dec|31 Dec|6–11pm|Village Way Lights|north-brisbane
+Bracken Ridge|21 Village Way|1 Dec|31 Dec|6–11pm|Village Way Lights|north-brisbane
+Bracken Ridge|25 Village Way|1 Dec|31 Dec|6–11pm|Village Way Lights|north-brisbane
+Bracken Ridge|19 Village Way|1 Dec|31 Dec|6–11pm|Village Way Lights|north-brisbane
+Bracken Ridge|39 Waruda Street|4 Dec|1 Jan|6–9pm Fri–Sun with inflatables|Wonder on Waruda|north-brisbane
+Bridgeman Downs|Trinity Place|1 Dec|31 Dec|6–10pm|Trinity Place (whole street)|north-brisbane
+Caboolture|101 Ruby Street|14 Nov|11 Jan|5:30–9pm|Ruby Street Wonderland|north-brisbane
+Carseldine|18 Claret Street|6 Dec|26 Dec|6:30–9pm|Merry Morrismas|north-brisbane
+Carseldine|38 Sherry Street|28 Nov|30 Dec|6–10pm|Sherry Street|north-brisbane
+Deagon|116 Board Street|5 Dec|31 Dec|6–9pm|Sandgate Uniting Church|north-brisbane
+Everton Park|4 Heysen Street|15 Nov|2 Jan|6:30–10pm|Appleton Christmas Lights|north-brisbane
+Everton Park|30 Bunny Street|30 Nov|27 Dec|6–9:30pm|Bunny Street|north-brisbane
+Ferny Grove|7 Greenfern Place|1 Dec|31 Dec|6–10pm|Christmas Lights on Greenfern|north-brisbane
+Ferny Grove|5 Rannoch Close|1 Dec|26 Dec|6:30–9:30pm|Rannoch Closers|north-brisbane
+Fitzgibbon|125 Carselgrove Avenue|1 Dec|26 Dec|6–10pm|Christmas lights at Fitzgibbon|north-brisbane
+Geebung|36 Blackwood Road|11 Dec|26 Dec|7–10pm|Blackwood Road|north-brisbane
+Geebung|8 Navarre Street|23 Nov|28 Dec|6:30–10pm|Christmas Magic on Navarre Street|north-brisbane
+Geebung|11 Sunfields Street|1 Dec|31 Dec|6:30–10pm|The Christmas Glow|north-brisbane
+Grange|48 Daisy Street|1 Dec|26 Dec|6–10pm|Lights on Daisy|north-brisbane
+Kallangur|Talbot Drive|23 Nov|30 Dec|from 6pm|Talbot Drive|north-brisbane
+Kedron|27 Eleventh Avenue|4 Dec|28 Dec|6:30–9pm|Eleventh Avenue|north-brisbane
+Kedron|38 North Street|1 Dec|28 Dec|6–10pm|North Street|north-brisbane
+Kelvin Grove|65 Tait Street|19 Nov|31 Dec|6–10pm|Jolly Holly House|north-brisbane
+Keperra|Cobalt Street|1 Dec|24 Dec|7–10pm|Cobalt Street|north-brisbane
+Keperra|54 Moraby Street|1 Nov|31 Dec|6–10pm|The Big Red Bow House|north-brisbane
+North Lakes|5 Samson Street|8 Dec|25 Dec|6–9pm|Samson Street Lights|north-brisbane
+Northgate|33 Parker Avenue|5 Dec|25 Dec|6:45–9pm|Lights on Parker Ave|north-brisbane
+Stafford|27 Minimine Street|1 Dec|26 Dec|7–10pm|Minimine St Christmas Lights|north-brisbane
+Upper Kedron|4 Lyrebird Crescent|25 Nov|31 Dec|6–9pm|Lyrebirds|north-brisbane
+Wavell Heights|82 Hamilton Road|3 Dec|29 Dec|6–9:30pm|Hamilton Road|north-brisbane
+Wavell Heights|36 Sugarloaf Street|1 Dec|24 Dec|6:30–9pm|Sugarloaf Spectacular|north-brisbane
+Wooloowin|12 Rigby Street|1 Dec|25 Dec|6:30–9:30pm|Lights on Rigby St|north-brisbane
+# --- South Brisbane ---
+Acacia Ridge|53 Finlayson Street|28 Nov|31 Dec|6–9:30pm (10pm Fri–Sun)||south-brisbane-and-logan-city
+Acacia Ridge|11 Hemsworth Street|10 Dec|31 Jan|dark–11pm (not if raining)||south-brisbane-and-logan-city
+Acacia Ridge|191 Mortimer Road|28 Nov|25 Dec|6–9:30pm||south-brisbane-and-logan-city
+Acacia Ridge|42 Longford Crescent|1 Dec|1 Feb|7–10pm||south-brisbane-and-logan-city
+Acacia Ridge|19 Wakley Street|1 Dec|31 Dec|6–9pm||south-brisbane-and-logan-city
+Algester|5 Sandpebble Court|27 Nov|2 Jan|6–10pm||south-brisbane-and-logan-city
+Algester|55 Cupania Street|1 Dec|1 Jan|6pm till late||south-brisbane-and-logan-city
+Algester|32 Cordia Street|4 Dec|27 Dec|6:30–10pm||south-brisbane-and-logan-city
+Algester|2 Owenia Street|1 Dec|1 Jan|6:30–10pm||south-brisbane-and-logan-city
+Algester|10 Triantha Street|20 Nov|27 Dec|6–9:30pm||south-brisbane-and-logan-city
+Calamvale|8 Clembury Place|1 Dec|31 Dec|6:30–10pm||south-brisbane-and-logan-city
+Calamvale|42 Carnation Crescent|1 Dec|30 Dec|6–10pm||south-brisbane-and-logan-city
+Calamvale|211 Benhiam Street|28 Nov|27 Dec|7–10pm (later Christmas week)||south-brisbane-and-logan-city
+Carina|242 Stanley Road|1 Dec||6:30–11pm||south-brisbane-and-logan-city
+Carina|275 Stanley Road|||nightly 6–10:30pm||south-brisbane-and-logan-city
+Carina|16 Billan Street|3 Dec|27 Dec|6:30–9:30pm||south-brisbane-and-logan-city
+Carina Heights|178 Jones Road|28 Nov|3 Jan|6:30–10pm||south-brisbane-and-logan-city
+Carindale|3 Linwood Street|1 Dec|1 Jan|6–10pm||south-brisbane-and-logan-city
+Carindale|52 Milanion Crescent|1 Dec|31 Dec|6–10pm||south-brisbane-and-logan-city
+Coomera|1/90 Cirrus Way|27 Nov|25 Dec|6:30–10:30pm||south-brisbane-and-logan-city
+Darra|3 Owen Stanley Place|30 Nov|31 Dec|7–10pm|Housden Family Lights|south-brisbane-and-logan-city
+Drewvale|4 Phillips Lane|11 Nov|31 Dec|6:30–10pm||south-brisbane-and-logan-city
+Eight Mile Plains|3A Kirstin Street|29 Nov|31 Dec|6:30–11:30pm||south-brisbane-and-logan-city
+Ellen Grove|142 Lovat Street|28 Nov|6 Jan|6:30–10:30pm||south-brisbane-and-logan-city
+Fairfield|135 Brougham Street|25 Nov|30 Dec|5:30–10:30pm||south-brisbane-and-logan-city
+Flagstone|44-48 Macadamia Court|1 Dec|3 Jan||Macadamia Court|south-brisbane-and-logan-city
+Forest Lake|36 Hinchinbrook Circuit|28 Nov|2 Jan|6–9pm|Hinchinbrook Grinch|south-brisbane-and-logan-city
+Forest Lake|68 Regents Circuit|30 Nov|25 Dec|7–9:30pm||south-brisbane-and-logan-city
+Heathwood|14 Casuarina Circuit|5 Dec|2 Jan|6:30–10:30pm|Casuarina Circuit Lights|south-brisbane-and-logan-city
+Heathwood|12 Toorwood Street|1 Dec|25 Dec|6–10pm|Toorwood Street|south-brisbane-and-logan-city
+Inala|56 Aldebaran Street|20 Nov|26 Dec|6–9pm||south-brisbane-and-logan-city
+Inala|11 Pictor Street|10 Dec|26 Dec|6:30–11pm (off in wet weather)||south-brisbane-and-logan-city
+Mansfield|21 Linfield Street|1 Dec|31 Dec|6–10pm||south-brisbane-and-logan-city
+Mansfield|40 Lilyvale Street|29 Nov|27 Dec|sunset–10pm||south-brisbane-and-logan-city
+Moorooka|16 Desanne Place|4 Dec|3 Jan|5–11pm||south-brisbane-and-logan-city
+Moorooka|32 Rachael Street|||Dates not listed||south-brisbane-and-logan-city
+Mount Gravatt|101 Kempsie Road|1 Dec|3 Jan|8–10pm||south-brisbane-and-logan-city
+Ormeau|70 Doolan Street|1 Dec|31 Dec|6–10pm||south-brisbane-and-logan-city
+Park Ridge|14 Bunya Drive|27 Nov|27 Dec|6–9pm (unless storms)|Lights On Bunya|south-brisbane-and-logan-city
+Parkinson|60 Prospect Street|29 Nov|3 Jan|5–9pm||south-brisbane-and-logan-city
+Parkinson|9 Avondale Crescent|21 Nov|16 Jan|6–11pm||south-brisbane-and-logan-city
+Parkinson|5 Glenfield Street|1 Dec|26 Dec|6–10pm|Christmas on Glenfield|south-brisbane-and-logan-city
+Parkinson|214 Nottingham Road|28 Nov|25 Dec|6–10pm||south-brisbane-and-logan-city
+Parkinson|44 Wallum Drive|1 Dec|25 Dec|6–10pm (weather pending)||south-brisbane-and-logan-city
+Robertson|18 Kidd Street|1 Dec|31 Dec|6:30–9pm||south-brisbane-and-logan-city
+Salisbury|143 Douglas Road|15 Nov|1 Jan|6–10:30pm||south-brisbane-and-logan-city
+Spring Mountain|22 Deeside Court|14 Nov|2 Jan|6:30–10:30pm||south-brisbane-and-logan-city
+Springfield|20 Highridge Road|20 Nov|31 Dec|6:30–10pm (midnight 23–25 Dec)||south-brisbane-and-logan-city
+Springwood|20 Belinda Crescent|1 Dec|31 Dec|6–10pm||south-brisbane-and-logan-city
+Stretton|6 Poinciana Crescent|6 Dec|2 Feb|6–10pm||south-brisbane-and-logan-city
+Sunnybank Hills|62 Hellawell Road|28 Nov|24 Dec|6:30–9:30pm; gate open Fri–Sun||south-brisbane-and-logan-city
+Tingalpa|23 Abbeyfeale Street|8 Dec|31 Dec|6–11pm||south-brisbane-and-logan-city
+Upper Mount Gravatt|31 Lindwall Street|29 Nov|27 Dec|7–10pm||south-brisbane-and-logan-city
+Upper Mount Gravatt|74 Lindwall Street|28 Nov|25 Dec|6:30–10pm|OutBack Wonderland|south-brisbane-and-logan-city
+Wishart|40 Catania Street South|1 Dec|26 Dec|6:30–10:30pm||south-brisbane-and-logan-city
+Woodhill|92-96 Townsvale Drive|1 Dec|31 Dec|6–9pm||south-brisbane-and-logan-city
+Woodridge|50 Wagawn Street|1 Dec|31 Dec|6–10pm||south-brisbane-and-logan-city
+Yeronga|32 Paragon Street|1 Dec|31 Dec|5:30–10pm||south-brisbane-and-logan-city
+# --- Redlands / East Brisbane ---
+Alexandra Hills|7 Chiseldon Street|21 Nov|2 Jan|6–10pm||redlands-and-east-brisbane
+Alexandra Hills|5 Koorong Court|1 Dec|31 Dec|7–11pm||redlands-and-east-brisbane
+Balmoral|10 Bede Street|15 Nov|10 Jan|6–10pm||redlands-and-east-brisbane
+Belmont|40 Mitchell Place|1 Dec|26 Dec|7–10pm||redlands-and-east-brisbane
+Birkdale|15 Murray Street|20 Nov|2 Jan|6–9pm||redlands-and-east-brisbane
+Birkdale|70 Murray Street|15 Nov|31 Dec|5–9pm||redlands-and-east-brisbane
+Birkdale|59 Burbank Road|2 Dec|24 Dec|7–10pm|Luke's Lights|redlands-and-east-brisbane
+Bulimba|52 Birkalla Street|20 Nov|1 Jan|Times not listed||redlands-and-east-brisbane
+Bulimba|7 Merry Street|7 Dec|31 Dec|6–10pm||redlands-and-east-brisbane
+Capalaba|4 Botany Street|25 Nov|31 Dec|6–9pm||redlands-and-east-brisbane
+Capalaba|34 Greenup Street|||Dates not listed||redlands-and-east-brisbane
+Capalaba|32 Jacaranda Road|||6:30–10pm (dates not listed)||redlands-and-east-brisbane
+Capalaba|8 Logan Street|1 Dec|31 Dec|6–9pm||redlands-and-east-brisbane
+Capalaba|24 Simpson Street|16 Nov|24 Dec|7–8:30pm||redlands-and-east-brisbane
+Capalaba|63 Ravenbourne Circuit|12 Dec|27 Dec|6–9pm||redlands-and-east-brisbane
+Capalaba|36 Shepherdson Street|5 Dec|30 Dec|sundown||redlands-and-east-brisbane
+Capalaba|3 Zandra Street|20 Nov|27 Dec|anytime||redlands-and-east-brisbane
+Capalaba|38 Quentin Street|3 Dec|2 Jan|7–10pm||redlands-and-east-brisbane
+Cleveland|2 Tarcutta Street|1 Dec|1 Jan|6–10pm||redlands-and-east-brisbane
+Cleveland|111 Shore Street|30 Nov|31 Dec|from dark||redlands-and-east-brisbane
+Hemmant|Endeavour Close|3 Dec|31 Dec|6–11pm||redlands-and-east-brisbane
+Hemmant|11 Endeavour Close|25 Nov|26 Dec|6–9:30pm||redlands-and-east-brisbane
+Lota|49 MacDonald Street|3 Dec|3 Jan|5–9pm (9:30pm weekends)||redlands-and-east-brisbane
+Manly West|25 Graduate Street|1 Dec|30 Dec|6:30–10pm||redlands-and-east-brisbane
+Ormiston|Ormiston Grove|8 Nov|27 Dec|5:30–10pm||redlands-and-east-brisbane
+Wynnum|34 Bay Terrace|3 Dec|31 Dec|7–9pm|BABI Youth & Family Service|redlands-and-east-brisbane
+Thornlands|8 Waterville Drive|30 Nov|3 Jan|6–10:30pm||redlands-and-east-brisbane
+Redland Bay|18 Moreton View Parade|1 Dec|25 Dec|6–10pm||redlands-and-east-brisbane
+Redland Bay|11 Dennison Court|2 Dec|26 Dec|6:30–10pm||redlands-and-east-brisbane
+Redland Bay|4 Dory Close|1 Dec|24 Dec|6–9pm||redlands-and-east-brisbane
+Redland Bay|1 Ebony Crescent|23 Nov||6–11pm||redlands-and-east-brisbane
+Redland Bay|26 Huntly Place|1 Dec|25 Dec|6:45–9:30pm||redlands-and-east-brisbane
+Redland Bay|17 Haslingden Drive|1 Dec|26 Dec|6:30–9:30pm||redlands-and-east-brisbane
+Redland Bay|19 Peel Street|20 Nov|25 Dec|6–10pm||redlands-and-east-brisbane
+Thorneside|9 Riaweena Street|22 Nov|31 Dec|5:30–10:30pm||redlands-and-east-brisbane
+Thorneside|8 Wunulla Street|||Dates not listed||redlands-and-east-brisbane
+Thornlands|5 Bonnyton Street|1 Dec|24 Dec|sunset–10pm||redlands-and-east-brisbane
+Thornlands|20 Hermitage Crescent|1 Dec|26 Dec|6–10pm||redlands-and-east-brisbane
+Thornlands|14 Venn Parade|20 Nov|25 Dec|6–9pm||redlands-and-east-brisbane
+Tingalpa|9 Boolong Street|1 Dec|27 Dec|7–11pm||redlands-and-east-brisbane
+Victoria Point|10 Dunnart Street|21 Nov|26 Dec|6:30–9:30pm||redlands-and-east-brisbane
+Victoria Point|4 Heuston Court|13 Nov|31 Dec|6pm–12:30am||redlands-and-east-brisbane
+Victoria Point|86-88 Bunker Road|1 Dec|25 Dec|7–10pm||redlands-and-east-brisbane
+Victoria Point|30 Haven Street|21 Nov|30 Dec|6pm–12:30am||redlands-and-east-brisbane
+Victoria Point|9 Hettwer Court|21 Nov|31 Dec|6pm–late||redlands-and-east-brisbane
+Victoria Point|6-13 Hettwer Court|9 Nov|25 Dec|6–9pm||redlands-and-east-brisbane
+Wellington Point|3 Veitch Close|14 Nov|31 Dec|from 6:30pm||redlands-and-east-brisbane
+Wellington Point|100 Spurs Drive|17 Nov|31 Dec|3–10:30pm||redlands-and-east-brisbane
+Wynnum|14 Lithgow Street|1 Dec|25 Dec|6–10pm||redlands-and-east-brisbane
+Wynnum North|17 Roby Street|30 Nov|27 Dec|6:45–10pm||redlands-and-east-brisbane
+# --- West Brisbane ---
+Forest Lake|25 Manet Crescent|||Dates not listed|Christmas on Manet|west-brisbane
+Forest Lake|1 Queens Court|3 Dec|25 Dec|6–9pm|Small Beginnings|west-brisbane
+Graceville|215 Oxley Road|28 Nov|24 Dec|7–9pm|Community Christmas Lights Display|west-brisbane
+Hazeldean|16 Kassulke Court|1 Dec|26 Dec|6–9pm; Santa Fri/Sat 5–7pm||west-brisbane
+Jamboree Heights|14 Mistral Street|5 Dec|24 Dec|snow Sat & Sun nights only|Jordan family Christmas|west-brisbane
+Moggill|59 Paperbark Circuit|5 Dec|26 Dec|7–9pm (weather permitting)|Small But Bright|west-brisbane
+Jindalee|152 Curragundi Road|1 Dec|4 Jan|6–10pm||west-brisbane
+Pinjarra Hills|85 Pinjarra Road|1 Dec|26 Dec|6:30–10pm|Grinch Street|west-brisbane
+Riverhills|8 Daintree Place|1 Dec|1 Jan|6:30–10:30pm|Daintree Place Display|west-brisbane
+Sinnamon Park|71 McPherson Road|1 Dec|25 Dec|7–9:30pm (10pm weekends)|McPherson Road Christmas Lights|west-brisbane
+Toowong|8 Gilrey Street|21 Nov|3 Jan|6:30–10pm|Ella's Forest Friends|west-brisbane
+Westlake|Raeside Street|1 Dec|24 Dec|nightly|Raeside Street Gets Lit|west-brisbane
+# --- Ipswich ---
+Augustine Heights|99 Santa Monica Drive|||Dates not listed|Musical Christmas Lights|ipswich
+Bellbird Park|14 Nugent Street|1 Dec|31 Dec|5:30–10pm||ipswich
+Booval|14a Clifton Street|1 Dec|31 Dec|until 10pm most days||ipswich
+Brassall|19 Alexandra Street|1 Dec|24 Dec|6:30–10pm||ipswich
+Brassall|13 Theodore Street|1 Dec|31 Dec|6–10pm|Rush Family Lights|ipswich
+Camira|51 Cochrane Street|4 Dec|31 Dec|6–9pm||ipswich
+Camira|Lacey Street|20 Nov|1 Jan|6–10pm||ipswich
+Chuwar|45 Lilley Terrace|27 Nov|31 Dec|6–10pm||ipswich
+Collingwood Park|36 Paul Tully Avenue|1 Dec|1 Jan|6–9pm||ipswich
+Collingwood Park|62 Isabella Street|14 Nov|31 Dec|6–9:30pm||ipswich
+Collingwood Park|45 Paul Tully Avenue|27 Nov|31 Dec|6–9:30pm||ipswich
+Deebing Heights|1 Azure Court|1 Dec|31 Dec|6:30–10pm||ipswich
+Deebing Heights|6-8 Newsky Court|1 Dec|26 Dec|7–9:30pm (10pm Fri–Sat)||ipswich
+Deebing Heights|3 Lomandra Street|16 Nov|26 Dec|6–10pm||ipswich
+Deebing Heights|7 Pintail Circuit|23 Nov|27 Dec|6–10pm||ipswich
+Fernvale|17 Cypress Circuit|1 Dec|26 Dec|6–10pm||ipswich
+Fernvale|9 Leatherwood Street|28 Nov|1 Jan|6:30–10pm||ipswich
+Fernvale|18 Stringybark Place|21 Nov|25 Dec|5–10pm||ipswich
+Flinders View|21 Hillier Court|29 Nov|24 Dec|6:30–10pm||ipswich
+Flinders View|19 Discovery Street|3 Dec|31 Dec|6–10pm|Nova Court|ipswich
+Flinders View|2 Pearwood Street|20 Nov|30 Dec|6:30–10:30pm|Pomery|ipswich
+Flinders View|68 Reif Street|1 Dec|31 Dec|6:45–11:30pm||ipswich
+Goodna|2 John Bell Court|28 Nov|31 Dec|6–8:30pm||ipswich
+Karalee|256 Mt Crosby Road|27 Nov|31 Dec|when dark||ipswich
+Karalee|12 Joyce Street|27 Nov|1 Jan|6:30–9pm (10:30pm weekends)||ipswich
+Lowood|26 Harrier Place|1 Dec|31 Dec|6–9pm||ipswich
+North Booval|8 Logan Street|1 Dec|31 Dec|6:30–10pm|A Dream Christmas Wonderland|ipswich
+North Ipswich|17 Simmons Road|1 Dec|24 Dec|7–10pm||ipswich
+Pine Mountain|3 Pringle Place|1 Dec|27 Dec|6:30–10pm||ipswich
+Raceview|1 Explorer Street|1 Dec|24 Dec|7–10pm||ipswich
+Redbank Plains|21 Reedy Crescent|15 Nov|31 Dec|6pm–midnight|Kane Land|ipswich
+Redbank Plains|51 Kennedy Drive|1 Dec|31 Dec|6:30–10pm||ipswich
+Redbank Plains|127 Regents Drive|29 Nov|30 Dec|6:30–10:30pm|Robson's on Regents|ipswich
+Redbank Plains|22 Vicki Street|27 Nov|31 Dec|7–11:30pm||ipswich
+Ripley|26 Blackberry Way|1 Dec|31 Dec|6–9:30pm||ipswich
+Ripley|72 Rex Hills Drive|5 Dec|10 Jan|dark till ~midnight||ipswich
+Silkstone|33 Crown Street|27 Nov|31 Dec|7–10pm||ipswich
+South Ripley|39 Jockey Crescent|25 Nov|26 Dec|6–9pm||ipswich
+Spring Mountain|10 Meera Street|22 Nov|1 Jan|5–11pm||ipswich
+Springfield|31 Congo Circuit|1 Dec|1 Jan|7–10:30pm||ipswich
+Springfield|67 Highridge Road|26 Nov|26 Dec|6–10pm (11pm 11–26 Dec)||ipswich
+Springfield|9 Millwood Terrace|1 Dec|25 Dec|6–10pm||ipswich
+Springfield|2a Timberline Court|25 Nov||Times not listed||ipswich
+Springfield Lakes|22 Capricorn Crescent|1 Dec|31 Dec|6pm–late||ipswich
+Springfield Lakes|8 Bellevue Place|22 Nov|1 Jan|6:30–10pm||ipswich
+Springfield Lakes|1 Diana Street|1 Dec|24 Dec|6:30–9:30pm||ipswich
+Walloon|43 Mackellar Way|1 Dec|2 Jan|6:30–10:30pm||ipswich
+White Rock|Marsdenia Drive|25 Nov|25 Dec|6–10pm||ipswich
+Wulkuraka|24 Conan Close|14 Nov|31 Dec|6–9:30pm (when home)||ipswich
+Yamanto|43 Blenheim Crescent|22 Nov|25 Dec|6–9:30pm||ipswich
+Yamanto|8 Diosma Close|20 Nov|31 Dec|6:30–10pm||ipswich
+Yamanto|10 Silkwood Close|1 Dec|1 Jan|6:45–10pm||ipswich
+# --- City of Logan (entries from 7 Sunata Street onward were summarised by the reader, not verbatim: double-check) ---
+Bahrs Scrub|58 Colorado Street|1 Dec|31 Dec|6:30–10pm|Brookes Christmas Light Display|city-of-logan
+Bahrs Scrub|46 Falco Drive|29 Nov|26 Dec|6–11:30pm|Falco Drive|city-of-logan
+Belivah|70 Macmillan Loop|1 Dec|1 Jan|from 6:30pm|Light Shows at Macmillan Loop|city-of-logan
+Bethania|Canterbury Lane|20 Nov|1 Jan|5–9pm (page says Fri–Sun nights)|Grinch Street|city-of-logan
+Boronia Heights|3 Ferndale Street|||Dates not listed|Pete's House|city-of-logan
+Boronia Heights|14 Shelford Court|28 Nov|26 Dec|6–10pm|Shelford Court|city-of-logan
+Browns Plains|19 Furzer Street|30 Nov|25 Dec|7–10pm|Furzer Street|city-of-logan
+Browns Plains|6 Alrak Avenue|1 Dec|24 Dec|7–10pm|Winter Wonder Walk|city-of-logan
+Cedar Grove|41-43 Sandaver Crescent|1 Dec|31 Dec|6–9pm (weather permitting)|Cedar Grove Spectacular|city-of-logan
+Cornubia|128 Parkview Crescent|1 Dec|31 Dec|6–10:30pm|Party Time on Parkview|city-of-logan
+Cornubia|14 Penelope Drive|1 Dec|31 Dec|6:30–10pm|Penelope Drive|city-of-logan
+Crestmead|14 Rachel Drive|1 Dec|1 Jan|5–9pm (10pm Fri/Sat), weather pending|Jenkins Christmas Lights|city-of-logan
+Crestmead|1 Clayton Court|18 Nov|23 Dec|6–10pm|Lala land|city-of-logan
+Daisy Hill|7 Farr Court|1 Dec|31 Dec|6–10pm|Farr Court|city-of-logan
+Daisy Hill|3 Farrow Street|1 Nov||6:30–9pm|Farrow Street|city-of-logan
+Daisy Hill|6 Epson Court|28 Nov|26 Dec|5–9:30pm|Pink Girls|city-of-logan
+Eagleby|21 Maurice Court|1 Dec||7–8:30pm weekdays (9pm weekends); closed 5 Dec|Beattie Family|city-of-logan
+Eagleby|14 Burrum Court|28 Nov|26 Dec|7–9:30pm (10pm weekends)|Burrum Court|city-of-logan
+Eagleby|3 Dion Drive|20 Nov|25 Dec|6:30–10:30pm|Dion Drive|city-of-logan
+Eagleby|25 Ernestine Circuit|28 Nov|26 Dec|5:30–9:30pm|Ernestine Circuit|city-of-logan
+Edens Landing|63 Avonmore Street|22 Nov|31 Dec|5–10pm|Avonmore Street|city-of-logan
+Edens Landing|9 Hillside Crescent|28 Nov|31 Dec|6:30–10:30pm|Christmas on the Hillside|city-of-logan
+Edens Landing|50 Loane Drive|1 Dec|31 Dec|7–10pm|Family Fun Street|city-of-logan
+Flagstone|166-170 Bushman Drive|1 Dec|9 Jan|6–10pm|BK Christmas Display|city-of-logan
+Flagstone|31 Elizabeth Drive|5 Dec|24 Dec|6pm–midnight|Brads Christmas lights|city-of-logan
+Flagstone|22 Elizabeth Drive|20 Nov|1 Jan|6pm–12am|Butter & Swirl|city-of-logan
+Flagstone|25 Trailblazer Drive|20 Nov|31 Dec|6:30–9:30pm|Flagstone Grinch|city-of-logan
+Flagstone|36 Liberty Drive|1 Dec|31 Dec|6–10pm|Lights on Liberty|city-of-logan
+Flagstone|58 Macadamia Court|1 Dec||6–10:30pm|Macadamia Court|city-of-logan
+Greenbank|3 Palace Street|1 Dec|25 Dec|6:30–10pm|Palace Street|city-of-logan
+Hillcrest|86 Conifer Street|1 Dec|31 Dec|6–9pm|Conifer Street|city-of-logan
+Holmview|18 Eskdale Street|15 Nov|1 Jan|5–10pm|18 Eskdale Street|city-of-logan
+Jimboomba|85 Manning Street|1 Dec|31 Dec|6:30–10pm|85 Manning Street|city-of-logan
+Jimboomba|119-121 Myrtle Road|1 Dec|10 Jan|7–10pm (11pm Fri/Sat)|Myrtle Road Lights|city-of-logan
+Jimboomba|3 Tallinn Street|28 Nov|9 Jan|6:30–10pm|Tallinn Street Lights|city-of-logan
+Kingston|10 View Street|3 Dec|1 Jan|7–10pm|Logan Synchronised Lights|city-of-logan
+Logan Village|134-142 Georgina Drive|23 Nov|26 Dec|6:30–10pm|Georgina Drive|city-of-logan
+Logan Village|44-48 Pioneer Drive|21 Nov|9 Jan|dusk until dawn (no walk-through this year)|Pioneer Drive Christmas Lights|city-of-logan
+Loganholme|15 Lindsay Street|1 Dec|26 Dec|6–10pm|Christmas on Lindsay|city-of-logan
+Loganholme|7 Sopwith Street|20 Nov|31 Dec|6:30–9pm|Tree of Logan|city-of-logan
+Loganholme|73 Timor Avenue|3 Dec|25 Dec|6:30–10pm|Whitaker Wonderland|city-of-logan
+Loganlea|48a Evergreen Avenue|10 Dec|1 Jan|6–9pm|48a Evergreen Avenue|city-of-logan
+Loganlea|13 Carramar Street|1 Dec|25 Dec|6–10:30pm|Carramar Street|city-of-logan
+Loganlea|1/50 Spruce Street|29 Nov|30 Dec|6pm–4am|Spruce Street Lights|city-of-logan
+Marsden|44 Olympia Street|1 Dec|26 Dec|6:30–10pm|Olympia Street|city-of-logan
+Marsden|5 Pescara Street|14 Nov|24 Dec|6:30pm–late|Santabulous|city-of-logan
+Marsden|37 Leanne Street|1 Dec|31 Dec|6:30–9pm|Singing lights|city-of-logan
+Munruben|4348 Mount Lindesay Highway|5 Dec|2 Jan|anytime|Mount Lindesay Highway|city-of-logan
+New Beith|108-110 Equestrian Drive|19 Nov|26 Dec|6–10pm|Equestrian Drive|city-of-logan
+New Beith|7-9 Gum Nut Court|1 Dec|24 Dec|6–9:30pm (10pm weekends)|Gum Nut Court Lane|city-of-logan
+New Beith|28-34 Equestrian Drive|22 Nov|25 Dec|6:30–10:30pm|Lights on Equestrian|city-of-logan
+New Beith|54-58 Polebark Crescent|1 Dec|31 Dec|7–10pm|Polebark Crescent|city-of-logan
+Windaroo|4 Lena Street|4 Dec|26 Dec|6:30pm–midnight|Lena Street|city-of-logan
+Jimboomba|21 Merivale Avenue|6 Dec|4 Jan|3–10pm|Ohh Christmas Trees|city-of-logan
+Park Ridge|36 Beck Street|3 Dec|26 Dec|from 6:30pm (weather permitting)|Beck Street|city-of-logan
+Park Ridge|40 Gem Circuit|29 Nov|26 Dec|6–10pm (weather permitting)|Gem on Gem Circuit|city-of-logan
+Park Ridge|54 Doran Circuit|3 Dec|31 Dec|5–9pm|Jurassic Park (Ridge)|city-of-logan
+Park Ridge|6 Mount Ballow Street|1 Dec|31 Dec|6pm–5am|Mount Ballow Street|city-of-logan
+Regents Park|58 Sunrise Crescent|28 Nov|27 Dec|5–10pm|Sunrise Crescent|city-of-logan
+Regents Park|30 Corsloot Street|1 Dec|1 Jan|6–10pm|Corsloot Street|city-of-logan
+Regents Park|10 Sundowner Street|25 Nov|26 Dec|7–9:30pm (no lights 13 Dec)|Sundowner Santa Town|city-of-logan
+Rochedale South|Davis Court|1 Dec|30 Dec|7–9pm|Davis Court Lights|city-of-logan
+Rochedale South|63 Pandeen Road|1 Dec|31 Dec|6pm–late|Inflatable Sanctuary|city-of-logan
+Rochedale South|St Ives Court|21 Nov|26 Dec|6:30–9pm (10pm from 1 Dec)|St Ives Spirit|city-of-logan
+Rochedale South|8 Rothon Drive|28 Nov|10 Jan|6–10pm|The Final Hurrah after 15 years|city-of-logan
+Rochedale South|15 Lancelot Street|30 Nov|30 Dec|5:30–9pm|The Inflatable Truth|city-of-logan
+Rochedale South|4 Tivoli Court|28 Nov|31 Dec|5:30–9pm (9:30pm weekends)|Tivoli Court|city-of-logan
+Shailer Park|26 Aletta Street|20 Nov|31 Dec|5–10pm|26 Aletta Street|city-of-logan
+Shailer Park|8 Verna Street|30 Nov|31 Dec|from 5pm|8 Verna Street|city-of-logan
+Shailer Park|9 Kerrong Court|22 Nov|31 Dec|5:30–10:30pm|Krissy @ Kerrong|city-of-logan
+Shailer Park|7 Sunata Street|22 Nov|17 Jan|6–10pm||city-of-logan
+Slacks Creek|26 Janice Street|23 Nov|3 Jan|5:30–9:30pm||city-of-logan
+Slacks Creek|39 Wagensveldt Street|16 Nov|25 Dec|6:30–10pm||city-of-logan
+Springwood|2 Essex Close|23 Nov|27 Dec|6:30–10pm||city-of-logan
+Waterford|8 Tooloom Court|1 Dec|25 Dec|6–9pm (weather permitting)||city-of-logan
+Waterford|25 Morton Street|1 Dec|31 Dec|6–9pm||city-of-logan
+Waterford|26 Willow Rise Drive|7 Dec|24 Dec|6–9pm (weather permitting)||city-of-logan
+Waterford West|21 McGrath Street|1 Dec|9 Jan|6:30–10pm||city-of-logan
+Windaroo|2 Minnie Place|1 Dec|30 Dec|6–9pm||city-of-logan
+Woodridge|75 Jean Street|1 Dec||Times not listed||city-of-logan
+Woodridge|39 Wagawn Street|28 Nov|26 Dec|6:30–10:30pm||city-of-logan
+Woodridge|41 Jean Street|21 Nov|31 Dec|6–10pm||city-of-logan
+Yarrabilba|20 Spicers Circuit|17 Nov|25 Dec|6:30–10pm||city-of-logan
+Yarrabilba|8 Danbulla Street|1 Dec|25 Dec|6–10pm||city-of-logan
+Yarrabilba|6 Liverpool Circuit|20 Nov|31 Dec|5:30–7:30pm weekdays (later weekends)||city-of-logan
+Yarrabilba|31 Liverpool Circuit|1 Nov|23 Dec|6–9pm||city-of-logan
+Yarrabilba|31 Fairmount Circuit|1 Dec|25 Dec|6–9:30pm||city-of-logan
+Yarrabilba|50 Liverpool Circuit|21 Nov|28 Dec|6:30–11pm||city-of-logan
+Yarrabilba|88 McKinnon Drive|1 Dec|31 Dec|6–10pm||city-of-logan
+Yarrabilba|18 Rosewood Circuit|3 Dec|27 Dec|6:30–10pm||city-of-logan
+Yarrabilba|5 Pinehill Street|1 Nov|31 Dec|5–9pm||city-of-logan
+Yarrabilba|22 Spicers Circuit|19 Nov|27 Dec|6–9pm (later weekends)||city-of-logan
+# --- City of Moreton Bay ---
+Albany Creek|21 Keong Road|1 Dec|25 Dec|5:30–9:30pm||moreton-bay-city
+Banksia Beach|39 Dianthus Avenue|1 Dec|31 Dec|6:30–9:30pm||moreton-bay-city
+Banksia Beach|29 Winch Court|15 Nov|26 Dec|sunset–8:30pm||moreton-bay-city
+Beachmere|84 Biggs Avenue|21 Nov|27 Dec|5–9:30pm||moreton-bay-city
+Beachmere|43 Moatah Drive|28 Nov|28 Dec|6:30–10pm||moreton-bay-city
+Bellmere|3 Parkwood Place|1 Dec|26 Dec|6:30–10pm||moreton-bay-city
+Bellmere|8 Ellagail Court|6 Dec|25 Dec|6–10pm||moreton-bay-city
+Bellmere|37 Peggy Road|1 Dec|26 Dec|6:30–9:30pm||moreton-bay-city
+Bray Park|16 Tasman Street|3 Dec|30 Dec|6–10pm||moreton-bay-city
+Burpengary|65 Cedar Drive|1 Dec|1 Jan|6:30–9:30pm||moreton-bay-city
+Burpengary|71 Cedar Drive|1 Dec|25 Dec|7–9pm||moreton-bay-city
+Burpengary|85 Osborne Drive|5 Dec|27 Dec|7–10pm||moreton-bay-city
+Burpengary|15 Garden Drive|1 Dec|26 Dec|6:30–10pm||moreton-bay-city
+Burpengary|19 Puttini Court|29 Nov|31 Dec|7–10pm||moreton-bay-city
+Burpengary|13 Merewyn Street|1 Dec|25 Dec|6:30–9:30pm||moreton-bay-city
+Burpengary|35 Rebecca Street|1 Dec|1 Jan|6:30–9:30pm||moreton-bay-city
+Burpengary|11 Watergum Street|1 Dec|30 Dec|7–10pm||moreton-bay-city
+Burpengary East|49 Fodora Place|6 Dec|10 Jan|6–10pm||moreton-bay-city
+Burpengary East|3 Stockport Court|1 Dec|26 Dec|6–9pm||moreton-bay-city
+Burpengary East|11 Shadforth Street|8 Nov|31 Dec|6–10pm||moreton-bay-city
+Burpengary East|54 Avaline Boulevard|28 Nov|1 Jan|6–10pm (11pm weekends)||moreton-bay-city
+Burpengary East|2 Wheeler Street|1 Dec|25 Dec|6:30–10pm weeknights; weather permitting||moreton-bay-city
+Caboolture|9 Canon Court|1 Dec|8 Jan|6–10pm||moreton-bay-city
+Caboolture|5 Water Fern Drive|29 Nov|26 Dec|5:30–9pm||moreton-bay-city
+Caboolture|98 Hodgskin Street|20 Nov|31 Dec|5–9pm||moreton-bay-city
+Caboolture|13 Moses Court|1 Dec|25 Dec|6:30–10:30pm||moreton-bay-city
+Caboolture|6 Crawford Street|1 Dec|29 Dec|7–10pm||moreton-bay-city
+Caboolture|8 Camden Street|30 Nov|26 Dec|6:30–8:30pm; off in storms||moreton-bay-city
+Caboolture|31 Leahy Road|1 Dec|31 Dec|6–10pm||moreton-bay-city
+Caboolture|32 Cottonwood Street|1 Dec|25 Dec|6–11pm||moreton-bay-city
+Caboolture|59 Craigslea Drive|1 Dec|3 Jan|5:30–10:30pm||moreton-bay-city
+Caboolture|26 Creekview Court|1 Dec|25 Dec|6–9pm||moreton-bay-city
+Caboolture|88-94 Golden Drive|21 Nov|27 Dec|5–10pm||moreton-bay-city
+Caboolture|88 Parish Road|28 Nov|25 Dec|6:30–9pm||moreton-bay-city
+Caboolture|20 Adrian Street|20 Nov|24 Dec|6–9pm (later in Dec)||moreton-bay-city
+Caboolture|12 Kennedy Street|1 Dec|8 Jan|6–10pm||moreton-bay-city
+Caboolture|34 Lawson Street|1 Dec|31 Dec|6:30–10:15pm||moreton-bay-city
+Caboolture|31 Cockatoo Court|1 Dec|25 Dec|6:30–10pm||moreton-bay-city
+Caboolture|69 Elof Road|23 Nov|31 Dec|5:30–10pm||moreton-bay-city
+Caboolture|10 McAndrew Street|27 Nov|27 Dec|6–10pm||moreton-bay-city
+Caboolture|15 Parish Road|21 Nov|26 Dec|6–10pm||moreton-bay-city
+Caboolture|21 Cottonwood Street|28 Nov|31 Dec|6–11pm||moreton-bay-city
+Caboolture|6 Starwort Street|25 Nov|3 Jan|6–10pm||moreton-bay-city
+Caboolture|Simone Court|21 Nov|30 Dec|5–9pm||moreton-bay-city
+Caboolture|17 Parish Road|20 Nov|31 Dec|6–11pm||moreton-bay-city
+Caboolture|24 Goldencrest Street|28 Nov|5 Jan|7–11pm (weather permitting)||moreton-bay-city
+Caboolture South|12 Oxley Street|1 Dec|31 Dec|6–9pm||moreton-bay-city
+Caboolture South|4 Petrie Street|5 Dec|3 Jan|6–10pm||moreton-bay-city
+Clontarf|275 Elizabeth Avenue|1 Dec|31 Dec|6–9:30pm (10pm Fri/Sat)||moreton-bay-city
+Deception Bay|12 Miner Court|22 Nov|3 Jan|5–11pm||moreton-bay-city
+Deception Bay|7 Orchid Drive|24 Nov|26 Dec|5–9:30pm (not in rain)||moreton-bay-city
+Deception Bay|26 Cockatiel Court|1 Dec|24 Dec|6:30–9:30pm (10pm 12–24 Dec)||moreton-bay-city
+Deception Bay|7 Dune Court|4 Dec|31 Dec|5–10pm||moreton-bay-city
+Deception Bay|59 Cross Street|21 Nov|25 Dec|6–10pm||moreton-bay-city
+Deception Bay|18 Townsville Crescent|21 Nov|26 Dec|6:30–8:30pm||moreton-bay-city
+Deception Bay|8 Lynette Court|27 Nov|26 Dec|6:30–10pm||moreton-bay-city
+Deception Bay|10 Murray Drive|30 Nov|25 Dec|6:30–10:30pm||moreton-bay-city
+Donnybrook|12 Serenity Crescent|29 Nov|26 Dec|5–9:30pm||moreton-bay-city
+Donnybrook|33 Serenity Crescent|22 Nov|1 Jan|6–10pm||moreton-bay-city
+D'Aguilar|4 Bradman Street|22 Nov|26 Dec|5pm–12am||moreton-bay-city
+Eatons Hill|18 Janna Court|30 Nov|31 Dec|6:30–10pm||moreton-bay-city
+Eatons Hill|60 Drapers Road|1 Dec|24 Dec|6–10pm (walk-through Wed–Sun)||moreton-bay-city
+Godwin Beach|367 Bestmann Road|21 Nov|31 Dec|6–10pm||moreton-bay-city
+Griffin|59 Victory Drive|14 Nov|31 Dec|6–10pm||moreton-bay-city
+Griffin|27 Clements Street|30 Nov|31 Dec|6:30–11pm||moreton-bay-city
+Griffin|75 Stewart Road|6 Dec|1 Jan|6–10pm||moreton-bay-city
+Griffin|54 Harvey Circuit|9 Nov|26 Dec|6–9:30pm||moreton-bay-city
+Joyner|1 Homebush Court|30 Nov|31 Dec|6–10pm||moreton-bay-city
+Joyner|28 Jean Close|27 Nov|31 Dec|6–10pm||moreton-bay-city
+Joyner|27c Gordons Crossing Road East|1 Dec|31 Dec|6–10pm||moreton-bay-city
+Kallangur|24 Rainbird Circuit|12 Nov|28 Dec|6–11pm||moreton-bay-city
+Kallangur|21 Azalea Court|29 Nov|3 Jan|6–10:30pm||moreton-bay-city
+Kallangur|12 Minstrel Street|1 Dec|31 Dec|5:30–10:30pm||moreton-bay-city
+Kallangur|42 Tylah Street|1 Dec|26 Dec|6–9:30pm||moreton-bay-city
+Kallangur|4 Lyrebird Way|1 Dec|31 Dec|6:30–9pm||moreton-bay-city
+Kallangur|29 McNeill Road|9 Dec|31 Dec|6–9pm||moreton-bay-city
+Kallangur|17 Seabiscuit Crescent|28 Nov|1 Jan|6–10:30pm||moreton-bay-city
+Kallangur|8 Glenmore Street|26 Nov|14 Jan|6–10pm||moreton-bay-city
+Kippa-Ring|22 McPherson Street|1 Dec|31 Dec|sundown–9pm (10pm Fri/Sat)||moreton-bay-city
+Kippa-Ring|12 Masterton Street|15 Nov|25 Dec|6–11pm||moreton-bay-city
+Kippa-Ring|10 Abelia Crescent|1 Dec|25 Dec|6–9pm||moreton-bay-city
+Lawnton|9 Admiralty Circuit|1 Dec|31 Dec|from 6pm||moreton-bay-city
+Lawnton|13 Nightingale Drive|28 Nov|31 Dec|6:30–10pm (not in rain)||moreton-bay-city
+Mango Hill|1 Winifred Street|30 Nov|24 Dec|5:30–10pm||moreton-bay-city
+Mango Hill|29 Mercury Parade|1 Dec||7–10pm (weather permitting)||moreton-bay-city
+Mango Hill|14 Fantail Crescent|29 Nov|1 Jan|6:30–10pm||moreton-bay-city
+Mango Hill|20 Kalmia Close|30 Nov|30 Dec|6:15–10:15pm||moreton-bay-city
+Mango Hill|11 Peridot Crescent|1 Dec|1 Jan|6:30–10:30pm||moreton-bay-city
+Moodlu|192 Williams Road|12 Dec|23 Dec|6:30–8:30pm|HopePointe Church|moreton-bay-city
+Morayfield|22 Stephanie Drive|30 Nov|30 Jan|6–11pm||moreton-bay-city
+Morayfield|7 Hilary Street|1 Dec|31 Dec|6–10pm||moreton-bay-city
+Morayfield|40 Denson Street|22 Nov|27 Dec|5–10pm|Christmas Wonderland|moreton-bay-city
+Morayfield|14 Crestwood Avenue|27 Nov|25 Dec|6–10pm||moreton-bay-city
+Morayfield|50 Einasleigh Street|9 Nov|31 Dec|5–10pm||moreton-bay-city
+Morayfield|40 Hinchinbrook Circuit|14 Nov|31 Dec|5:30pm–5:30am||moreton-bay-city
+Morayfield|15 Kearon Way|24 Nov|31 Dec|5:30–8:30pm (9:30pm in Dec)||moreton-bay-city
+Morayfield|45 Koala Drive|1 Dec|31 Dec|5:30–10pm||moreton-bay-city
+Morayfield|77 McLoughlin Road|1 Dec|25 Dec|6–9pm||moreton-bay-city
+Murrumba Downs|17 Hambleton Crescent|29 Nov|31 Dec|6:30–10pm||moreton-bay-city
+Murrumba Downs|15 Barnard Crescent|21 Nov|2 Jan|5:30–11pm||moreton-bay-city
+Murrumba Downs|4/113 Castle Hill Drive|23 Nov|24 Dec|7–9:30pm||moreton-bay-city
+Murrumba Downs|4 Egar Court|1 Dec|1 Jan|6–10pm||moreton-bay-city
+Murrumba Downs|34 Goodwood Road|1 Nov|26 Dec|5:30–9:30pm (10pm Fri/Sat)||moreton-bay-city
+Narangba|36 Ridge Parade|23 Nov|1 Jan|6–10:30pm||moreton-bay-city
+Narangba|42 Crest Street|22 Nov|31 Dec|6:30–9pm||moreton-bay-city
+Narangba|Bendee Court|1 Dec|25 Dec|6:30–10pm||moreton-bay-city
+Narangba|6 Banjora Way|1 Dec|4 Jan|6:30–10pm||moreton-bay-city
+Narangba|15 Wentworth Place|26 Nov|1 Jan|6–10pm||moreton-bay-city
+Narangba|40 Eco Crescent|24 Nov|10 Jan|5–9:30pm||moreton-bay-city
+Narangba|17 Ridge View Drive|2 Dec|31 Dec|6–10pm||moreton-bay-city
+North Lakes|15 Forrestal Circuit|13 Nov|31 Dec|6:30–10pm (weather permitting)||moreton-bay-city
+North Lakes|33 Sundown Circuit|29 Nov|10 Jan|roughly 5–10pm||moreton-bay-city
+North Lakes|25 Echidna Parade|19 Nov|1 Jan|6:30–10pm||moreton-bay-city
+North Lakes|122 Nicklaus Parade|1 Dec|24 Dec|6–9pm||moreton-bay-city
+Newport|64 Spinnaker Boulevard|1 Dec|3 Jan|6–10pm||moreton-bay-city
+Petrie|22 Belrose Avenue|1 Dec|26 Dec|6:30–10pm||moreton-bay-city
+Petrie|3 Eucumbene Drive|25 Nov|26 Dec|6–10pm||moreton-bay-city
+Petrie|29 Boona Street|||Dates not listed|Lights on Boona|moreton-bay-city
+Petrie|25 Boona Street|14 Nov|31 Dec|7–9pm||moreton-bay-city
+Redcliffe|25 Crawford Street|11 Nov|31 Dec|6–10pm||moreton-bay-city
+Rothwell|48 Tranquility Drive|30 Nov|27 Dec|6–9pm||moreton-bay-city
+Sandstone Point|13 Clark Terrace|29 Nov|25 Dec|7–10pm||moreton-bay-city
+Sandstone Point|225 Bestmann Road East|4 Dec|31 Dec|6pm–late (weather permitting)||moreton-bay-city
+Scarborough|2 North Quay|29 Nov|30 Dec|6:30–10pm||moreton-bay-city
+Strathpine|19 Jasmine Street|1 Dec|31 Dec|6–10pm||moreton-bay-city
+Strathpine|24 Navua Street|1 Dec|25 Dec|6–9pm Mon–Thu; 10pm+ Fri/Sat||moreton-bay-city
+Strathpine|37 Hillsdale Street|1 Dec|3 Jan|5:30–11pm||moreton-bay-city
+Strathpine|25 Palmer Parade|22 Nov|1 Jan|6–10:30pm||moreton-bay-city
+Upper Caboolture|29 Sunflower Crescent|28 Nov|26 Dec|6:30–9:30pm||moreton-bay-city
+Upper Caboolture|22-24 Pocketwood Place|1 Dec|31 Dec|6–7pm||moreton-bay-city
+Warner|13 Blue Mountain Crescent|1 Dec|31 Dec|6–9pm Sun–Thu; 10pm Fri/Sat||moreton-bay-city
+Warner|63 Cootharaba Crescent|1 Nov|1 Jan|sunset–11pm||moreton-bay-city
+Warner|31 Lacewood Circuit|1 Dec|31 Dec|6–10pm||moreton-bay-city
+Warner|3 Kestrel Court|7 Dec|3 Jan|7–10pm||moreton-bay-city
+Warner|39 Nicola Street|28 Nov|26 Dec|6–9pm||moreton-bay-city
+Warner|10 Granola Close|1 Dec|12 Jan|6–10pm||moreton-bay-city
+Woorim|13 Eighth Avenue|28 Nov|31 Dec|6–9pm||moreton-bay-city
