@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 
-const COLORS = { todo: "#f87171", hunted: "#4ade80", selected: "#fbbf24" };
+const COLORS = { todo: "#f87171", hunted: "#4ade80", selected: "#fafafa" };
 
 // Leaflet is imported lazily inside the effect so it never blocks first paint.
 export default function MapView({ spots, hunted, selectedId, userPos, onSelect, bottomInset = 0 }) {
@@ -20,7 +20,7 @@ export default function MapView({ spots, hunted, selectedId, userPos, onSelect, 
     state.current.markers.forEach((m, id) => {
       const isSel = id === sel;
       const color = isSel ? COLORS.selected : h.has(id) ? COLORS.hunted : COLORS.todo;
-      m.setStyle({ fillColor: color });
+      m.setStyle({ fillColor: color, color: "#0a0a0a", weight: isSel ? 4 : 2 });
       m.setRadius(isSel ? 13 : 8);
       if (isSel) m.bringToFront();
     });

@@ -225,7 +225,7 @@ export default function LightsApp() {
   };
 
   const card = selected && (
-    <div key={selected.id} ref={cardWrap} className="card-in mx-4 mb-3 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-3">
+    <div key={selected.id} ref={cardWrap} className="card-in mx-4 mb-3 rounded-2xl border border-border bg-white/[0.04] p-3">
       <SpotPhoto spot={selected} />
       <div className="mb-2.5 flex items-start justify-between gap-2">
         <div className="min-w-0">
@@ -239,7 +239,7 @@ export default function LightsApp() {
       </div>
       <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
         {selected.link && (
-          <a href={selected.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-medium text-sky-300 underline-offset-2 hover:underline">
+          <a href={selected.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-medium text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white">
             {linkLabel(selected.link)} <ExternalLink className="h-3 w-3" />
           </a>
         )}
@@ -261,7 +261,7 @@ export default function LightsApp() {
           aria-pressed={hunted.has(selected.id)}
           className={cn(
             "flex h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all active:scale-95",
-            hunted.has(selected.id) ? "bg-green-500 text-black" : "bg-white/15"
+            hunted.has(selected.id) ? "bg-green-500 text-black" : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
           )}
         >
           <Check className="h-4 w-4" /> {hunted.has(selected.id) ? "Hunted!" : "Mark hunted"}
@@ -348,7 +348,7 @@ export default function LightsApp() {
 
         {/* One-line bar for the selected street (phone, collapsed) */}
         {selected && cur === "peek" && (
-          <div className="card-in mx-3 mb-3 flex shrink-0 items-center gap-1 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-1.5 md:hidden">
+          <div className="card-in mx-3 mb-3 flex shrink-0 items-center gap-1 rounded-2xl border border-border bg-white/[0.04] p-1.5 md:hidden">
             <button onClick={() => setSheet("detail")} className="min-w-0 flex-1 px-2 py-1 text-left" aria-label="Show details">
               <div className="truncate text-sm font-medium">{selected.name || selected.street}</div>
               <div className="truncate text-xs text-white/60">
@@ -369,7 +369,7 @@ export default function LightsApp() {
               onClick={() => toggleHunted(selected.id)}
               aria-pressed={hunted.has(selected.id)}
               aria-label={hunted.has(selected.id) ? "Unmark hunted" : "Mark hunted"}
-              className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all active:scale-90", hunted.has(selected.id) ? "bg-green-500 text-black" : "bg-white/15")}
+              className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all active:scale-90", hunted.has(selected.id) ? "bg-green-500 text-black" : "bg-secondary text-secondary-foreground hover:bg-secondary/80")}
             >
               <Check className="h-5 w-5" />
             </button>
@@ -410,7 +410,7 @@ export default function LightsApp() {
               return (
                 <li key={s.id}>
                   {showSuburb && <div className="sticky top-12 bg-[#141414] px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-white/40">{s.suburb}</div>}
-                  <div className={cn("flex items-center rounded-xl transition-colors duration-200", s.id === selectedId && "bg-amber-300/10")}>
+                  <div className={cn("flex items-center rounded-xl transition-colors duration-200", s.id === selectedId && "bg-accent")}>
                     <button onClick={() => select(s.id)} className="flex min-h-12 min-w-0 flex-1 flex-col justify-center rounded-xl px-3 py-1.5 text-left transition-colors active:bg-white/10">
                       <span className={cn("truncate text-[15px]", isDone && "text-white/50 line-through")}>{s.name ? `${s.name} · ${s.street}` : s.street}</span>
                       <span className="truncate text-xs text-white/50">
