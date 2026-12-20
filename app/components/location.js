@@ -154,7 +154,7 @@ export const locations = {
   Moorooka: ["Citrus St", "Derek St", "Desanne Pl", "Rachael St"],
   "Upper Mt Gravatt": ["74 Lindwall Street", "101 Kempsie Rd", "31 Lindwall Street"],
   "Manly West": ["Talwong St", "Hargreaves Rd"],
-  Mansfield: ["Picardie Close", "Tandanya St", , "2 Brochet Street"],
+  Mansfield: ["Picardie Close", "Tandanya St", "2 Brochet Street"],
   Parkinson: ["Daintree Dr"],
   "Rochedale South": ["Underwood Rd", "Rothon Dr", "Narelle Cres"],
   Runcorn: ["Calliope St"],
