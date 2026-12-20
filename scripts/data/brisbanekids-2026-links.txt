@@ -1,0 +1,45 @@
+# "More info" links shown on the Brisbane Kids 2026 listings (Facebook pages, fundraisers, websites).
+# format: address|url   or   suburb|address|url (when the same address exists in two suburbs)
+29 Billington Street|https://www.facebook.com/bowsonbillington
+18 Progress Avenue|https://www.facebook.com/share/18yXJgBeQf/
+48 Daisy Street|https://www.facebook.com/share/1ECajAmBtX/?mibextid=wwXIfr
+33 Parker Avenue|https://www.facebook.com/Lightsonparkerave/
+27 Minimine Street|https://www.facebook.com/minimine.st.christmas.lights
+191 Mortimer Road|https://www.facebook.com/share/1EstRNppcQ/?mibextid=wwXlfr
+34 Greenup Street|https://www.facebook.com/profile.php?id=61558385767208
+32 Jacaranda Road|https://www.facebook.com/share/19zV2XMG1J/?mibextid=wwXIfr
+25 Manet Crescent|https://www.facebook.com/share/1EsSjoVkdB/?mibextid=wwXIfr
+Raeside Street|https://www.facebook.com/profile.php?id=61554762612865
+99 Santa Monica Drive|https://www.facebook.com/ChristmasLightsAugustineHeights
+6-8 Newsky Court|https://www.facebook.com/share/1ADcZvUjVT/
+17 Cypress Circuit|https://www.facebook.com/groups/1452336880152867/
+21 Hillier Court|https://www.facebook.com/HillierCourtLights
+19 Discovery Street|https://www.facebook.com/share/1Bw3wevNXF/?mibextid=wwXIfr
+2 Pearwood Street|https://www.facebook.com/share/19iRr7mk3T/
+68 Reif Street|https://www.facebook.com/reif.street.christmas.lights
+2 John Bell Court|https://www.facebook.com/profile.php?id=61554182128275
+North Booval|8 Logan Street|https://www.facebook.com/share/1A6WNiweFu/?mibextid=wwXIfr
+1 Explorer Street|https://www.facebook.com/share/1CSVjpH5Se/?mibextid=wwXIfr
+33 Crown Street|https://www.facebook.com/share/1DnQ5K6Dhb/
+70 Macmillan Loop|https://youtu.be/bMtIluPDt5k
+3 Ferndale Street|https://www.facebook.com/peteshouse03
+25 Trailblazer Drive|https://www.facebook.com/profile.php?id=61583591895118
+119-121 Myrtle Road|https://www.facebook.com/groups/myrtleroadlights
+44-48 Pioneer Drive|https://www.facebook.com/share/1DuyFP5cwL/?mibextid=wwXIfr
+73 Timor Avenue|https://www.instagram.com/whitakerwonderland
+28-34 Equestrian Drive|https://www.facebook.com/share/1Et6JicvEZ/
+St Ives Court|https://www.somethingbrilliant.org.au/fundraisers/sarahcarlisle
+29 Winch Court|https://fundraise.makeawish.org.au/fundraisers/mitchtilly
+3 Stockport Court|https://www.facebook.com/share/1DuK3Mv4zM/
+59 Craigslea Drive|https://www.facebook.com/share/1A1vfRg7FS/
+10 McAndrew Street|https://www.facebook.com/share/1AEGZ6xXS4/?mibextid=wwXIfr
+21 Cottonwood Street|https://www.facebook.com/profile.php?id=61585740389762
+24 Goldencrest Street|https://wynter.christmas
+275 Elizabeth Avenue|https://www.lightsonelizabeth.com
+26 Cockatiel Court|https://www.facebook.com/share/1Eg6FM1BJJ/
+22 McPherson Street|https://www.facebook.com/christmaslightsontopham
+40 Denson Street|https://www.facebook.com/share/19q1QUgNX2/?mibextid=wwXIfr
+Bendee Court|https://www.facebook.com/groups/1312104593087422
+29 Boona Street|https://www.facebook.com/share/1Cm6vR3HPd/?mibextid=wwXIfr
+25 Palmer Parade|https://fundraise.makeawish.org.au/fundraisers/jessiemaclean/lights-on-for-wishes
+29 Sunflower Crescent|https://www.facebook.com/share/1JMiWVAKat/?mibextid=wwXIfr
