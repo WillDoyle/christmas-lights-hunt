@@ -19,7 +19,8 @@ const STORAGE_KEY = "clh-2026-hunted";
 const TONES = { on: "text-green-400", soon: "text-amber-300", off: "text-white/40", unknown: "text-white/40" };
 const FILTERS = [
   ["now", "On now"],
-  ["top", "Top picks"],
+  ["top", "3★ only"],
+  ["two", "2★ & up"],
   ["all", "All"],
   ["todo", "To visit"],
   ["done", "Hunted"],
@@ -211,7 +212,7 @@ export default function LightsApp() {
     const q = query.trim().toLowerCase();
     let list = spots
       .filter((s) => !q || s.street.toLowerCase().includes(q) || s.suburb.toLowerCase().includes(q) || s.name.toLowerCase().includes(q))
-      .filter((s) => (filter === "all" ? true : filter === "now" ? displayStatus(s).on : filter === "top" ? s.stars === 3 : filter === "done" ? hunted.has(s.id) : !hunted.has(s.id)))
+      .filter((s) => (filter === "all" ? true : filter === "now" ? displayStatus(s).on : filter === "top" ? s.stars === 3 : filter === "two" ? s.stars >= 2 : filter === "done" ? hunted.has(s.id) : !hunted.has(s.id)))
       .map((s) => ({ ...s, km: userPos && s.lat != null ? distanceKm(userPos, s) : null }));
     if (userPos) list.sort((a, b) => (a.km ?? 1e9) - (b.km ?? 1e9));
     return list;
